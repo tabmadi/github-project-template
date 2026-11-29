@@ -72,7 +72,7 @@ A proxy URL with a password goes into a file outside the Nix store. Name that fi
 3. Run `sudo systemctl daemon-reload`, then restart `nix-daemon` and `docker`.
 4. Enter the dev shell with `nix develop`.
 
-A platform template runs `just egress-setup`. It checks these steps and writes each file that needs root.
+A platform template runs `just egress-setup <level> [proxy-url]`. It stages the egress file, checks these steps, and writes each file that needs root.
 
 ## A proxy that inspects TLS
 
