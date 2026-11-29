@@ -29,6 +29,12 @@ no_proxy=forge.internal,registry.internal,cache.internal
 
 List the internal services of the site in `NO_PROXY`. tabkit adds loopback, the private ranges, and the cluster domains.
 
+Write each name in `NO_PROXY` without a leading dot, such as `forge.internal`. Go and Docker match a name with a leading dot on its subdomains only.
+
+The proxy URL is `http://`, and the proxy accepts CONNECT, per the egress proxy ADR of tabkit. A SOCKS or `https://` proxy URL fails in Bun and the Docker daemon.
+
+A site that runs its own proxy uses the `egress-proxy` module of tabkit. When its clients reach it over the public internet, they reach it through WireGuard.
+
 A proxy URL with a password stays out of Git. Percent encode its special characters. Set the mode of the file to `0600`.
 
 ## Set up a machine with NixOS
