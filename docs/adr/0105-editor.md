@@ -32,7 +32,7 @@ Sources:
 
 ## Decision
 
-`.zed/settings.json` formats on save only with the formatters of the repo, so Zed and `just format` agree. It selects the language servers from the dev shell. It also holds the typing rules: two spaces, a final newline, and no trailing whitespace outside Markdown. `.zed/tasks.json` runs the `just` recipes.
+`.zed/settings.json` formats on save only with the formatters of the repo, so Zed and `just format` agree. It selects the language servers from the dev shell. A language that pins its own server in the packages of the repo, such as TypeScript, runs that server instead. It also holds the typing rules: two spaces, a final newline, and no trailing whitespace outside Markdown. `.zed/tasks.json` runs the `just` recipes.
 
 Other editors use the same dev shell with no committed config. `just format` fixes what they get wrong.
 
