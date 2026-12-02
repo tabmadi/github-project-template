@@ -12,7 +12,7 @@ A coding agent follows these steps to bring a project made from this template to
 ## Steps
 
 1. Pin `NEW`, unless the pull request already did: `just template-pin NEW`.
-2. Copy the shared files: `just template-sync`. Each file in `template/shared.txt` of `NEW` now matches the template.
+2. Copy the shared files: `just template-sync`. Each file in `template/shared.txt` of `NEW` now matches the template, except the files that the project keeps in `.config/template-keep.txt`. Merge the change of a kept file by hand, as in step 4.
 3. Clone the template next to the project, with its full history, and list the other files that changed from `OLD` to `NEW`. Leave out `template/` and the shared files.
 
    ```bash
