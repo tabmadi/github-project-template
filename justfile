@@ -73,6 +73,18 @@ ci-renovate: in-shell
 deps-sync:
     @true
 
+# Pin the template that this repo came from to one commit, per ADR-0102
+template-pin rev: in-shell
+    tabkit-template pin {{ rev }}
+
+# List each shared file that differs from the pinned template, per ADR-0102
+template-drift: in-shell
+    tabkit-template drift
+
+# Copy each shared file that differs from the pinned template, per ADR-0102
+template-sync: in-shell
+    tabkit-template sync
+
 [private]
 in-shell:
     @test -n "${IN_NIX_SHELL:-}" || { echo "Enter the dev shell first: run nix develop, or allow direnv." >&2; exit 1; }

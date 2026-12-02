@@ -12,7 +12,8 @@
     welcomeText = ''
       # A new project
 
-      Follow `Starting a project` in `README.md`.
+      1. Pin the template version of this copy: `just template-pin ${inputs.self.rev or "master"}`
+      2. Follow `Starting a project` in `README.md`.
     '';
   };
 }

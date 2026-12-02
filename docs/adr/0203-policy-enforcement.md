@@ -1,0 +1,60 @@
+# ADR-0203: Policy enforcement
+
+- **Status:** Accepted
+- **Related:** [ADR-0001](0001-documentation-conventions.md), [ADR-0101](0101-source-control-and-ci.md)
+- **Decides:** Each rule is enforced at the earliest layer that its party cannot bypass, one layer for each class, and review holds the rest.
+
+## Context
+
+A repo has several layers that can enforce a rule: the editor, the git hooks, the CI gate, the permissions of a tool or an agent, a runtime check, and review. Each ADR decides how to check its own rules. None decides which layer may hold which class of rule.
+
+That gap has two failure modes. A rule lands in a layer that its party can skip, so it is advice, not enforcement. Or a rule lands in two layers, and the second copy drifts from the first until nobody trusts either.
+
+## Decision drivers
+
+1. **A rule fails as early as it can.** Feedback before a merge is cheaper than feedback after a deploy.
+2. **The constrained party cannot skip the layer.** A check that the party can go around does not constrain it.
+3. **One layer for each class of rule.** A rule checked in two places is two rules, and they agree until they do not.
+4. **No component only for enforcement.** A mechanism that already exists wins over a new one that expresses the same rule.
+
+## Considered options
+
+| Option | 1 Early | 2 Cannot be skipped | 3 One layer | Verdict |
+| --- | --- | --- | --- | --- |
+| **The earliest layer that the constrained party cannot bypass, one layer for each class** | **Yes, up to the layer that cannot be skipped** | **Yes** | **Yes** | **Chosen. Where early and unskippable conflict, unskippable wins** *(reasoned)* |
+| Every rule in the CI gate | Yes | No for a rule about a runtime or an outward action, which happens outside the repo | Yes | Rejected on driver 2 *(reasoned)* |
+| Every rule in one policy engine | No | Yes | Yes | Rejected on drivers 1 and 4. Its outage also blocks every change, including the fix *(reasoned)* |
+| Every rule in review | No | Yes | Yes | Rejected on driver 1. Review tires, and a tired reviewer misses a rule *(reasoned)* |
+
+## Decision
+
+**A rule is enforced at the earliest layer that its constrained party cannot bypass.** Earliest, because early feedback is cheap. Cannot bypass, because that makes it enforcement and not advice. When the two conflict, the layer that cannot be bypassed wins.
+
+**A rule appears at one layer.** The losing layer does not carry a weaker copy for feedback. A second check is allowed only when it has a different subject. A lint of a file that a person edits and a runtime check of what the file produced are two subjects, not two copies.
+
+**A rule names its layer.** In the `Rules` list, `(CI: <task>)` names a check of the gate and `(enforced: <mechanism>)` names a runtime or permission layer, per [ADR-0001](0001-documentation-conventions.md). Review enforces a rule with no annotation.
+
+**A rule that fails in review twice gets a check** at the earliest layer that can hold it.
+
+**No component is added only to enforce** a rule that an existing mechanism already enforces.
+
+The ADR that owns each mechanism decides what that mechanism does. A platform ADR with this number assigns its own layers to its classes of rule.
+
+## Consequences
+
+### Positive
+
+- A reviewer of a new rule answers one question: which class of rule this is. The layer follows.
+- An agent or a person meets most rules as a failed check, not as a review comment.
+
+### Negative and Risks
+
+- **Review enforces the choice of layer.** A rule can sit at the wrong layer, and nothing rejects it. The annotation makes the mistake visible in a diff.
+- **A check in the gate fails open.** A check that did not run counts as passed. The class of rules that the gate holds is the class where that is acceptable.
+
+## Rules
+
+- Every rule is enforced at exactly one layer: the earliest layer that its constrained party cannot bypass. A second copy at another layer is not added for feedback.
+- A rule carries the annotation of the layer that enforces it. Review enforces a rule with no annotation. `(ref: ADR-0001)`
+- A rule that fails in review twice gets a check at the earliest layer that can hold it.
+- No component is added whose only purpose is to enforce a rule that an existing mechanism already enforces.

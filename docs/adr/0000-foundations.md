@@ -65,16 +65,21 @@ This repo holds the community health files, the issue and pull request forms, a 
 
 **The `Rules` section is a flat list,** so a grep over all ADRs finds every convention.
 
-**The number of an ADR names its topic.** A number has the same topic in every repo that uses the convention, so a reader moves between repos without a lookup.
+**The number of an ADR names its topic.** A number has the same topic in every repo that uses the convention, so a reader moves between repos without a lookup. `docs/reference/adr-numbers.md` gives each number from 0000 to 0999 one slug and one topic. A repo writes an ADR only for the topics it has.
 
-| Numbers | Topic | Owner |
-| --- | --- | --- |
-| 0000 and 0001 | Foundations and documentation | Every repo |
-| 0100 to 0109 | The shared toolchain: environment, source control and CI, dependency updates, tasks, formatters and linters, and the editor | Every repo, with the same number for the same topic |
-| 0110 | The language of this repo and all of its tools | This repo |
-| 0111 and up | The toolchain of a platform, delivery, data, and the product | The platform templates give each number its topic, and every repo uses the number for that topic only |
+| Numbers | Block |
+| --- | --- |
+| 0000 to 0099 | Foundations: the repo, the house style, tool adoption, and names |
+| 0100 to 0199 | Toolchain and delivery. 0100 to 0109 are the shared toolchain of every repo, and 0110 is the language |
+| 0200 to 0299 | Infrastructure, secrets, and enforcement |
+| 0300 to 0399 | The application platform and its data |
+| 0400 to 0499 | Interfaces |
+| 0500 to 0599 | Observability |
+| 0600 to 0699 | The development loop and behaviour |
+| 0700 to 0799 | The product |
+| 1000 and up | Local to one repo |
 
-A topic that no platform template numbers takes the next free number in its block.
+A new topic that more than one repo can share gets a row in the register first, with the next free number in its block. A topic of one repo only takes a local number.
 
 **Inside this repo, an ADR links only to other ADRs and to its sources.** A README or a guide moves, and the ADR outlives it.
 
@@ -90,8 +95,9 @@ A source can change after the ADR cites it. A reader who finds that a cited fact
 
 - Every ADR has a `Status`, a one-sentence `Decides` line, and the sections of `_template.md`.
 - One ADR settles one decision.
-- An ADR of the shared toolchain has a number from 0100 to 0109. The language ADR of a repo is 0110.
-- A number from 0111 up has the topic that the platform templates give it.
+- An ADR numbered below 1000 has the number and the slug that `docs/reference/adr-numbers.md` gives its topic. `(CI: lint-prose)`
+- A number from 1000 up is local to the repo, and the register does not list it.
+- A topic that more than one repo can share gets a row in the register before its ADR is written.
 - An ADR compares its options in a table with one column per decision driver, or says in one sentence why no alternative exists.
 - A claim in a comparison links to its source, or it is reasoning.
 - Inside this repo, an ADR links only to other ADRs and to its sources.

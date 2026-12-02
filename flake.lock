@@ -207,7 +207,8 @@
       "inputs": {
         "flake-parts": "flake-parts",
         "nixpkgs": "nixpkgs",
-        "tabkit": "tabkit"
+        "tabkit": "tabkit",
+        "template": "template"
       }
     },
     "spectrum": {
@@ -274,17 +275,33 @@
         ]
       },
       "locked": {
-        "lastModified": 1795984338,
-        "narHash": "sha256-RsvcTCJT8Y/Snm24Ag/O8VMDTImpl1gN5OV84cKRPFs=",
+        "lastModified": 1796209944,
+        "narHash": "sha256-y8eVbD0WYkrgixpFbUtFOvjwBLnXhNvl6XkKBfn354k=",
         "owner": "tabmadi",
         "repo": "tabkit",
-        "rev": "63b4ea95e0a366f5b8112e047aaa7fc6844df50b",
+        "rev": "f8f19d2b00699837ce5449809a5baf1153894eb2",
         "type": "github"
       },
       "original": {
         "owner": "tabmadi",
-        "ref": "v0.30.0",
+        "ref": "v0.31.0",
         "repo": "tabkit",
+        "type": "github"
+      }
+    },
+    "template": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796171770,
+        "narHash": "sha256-x/MWgnNAo5gwkSFmVhaex3pZXBIvQPbdCBb3i1QMql0=",
+        "owner": "tabmadi",
+        "repo": "github-project-template",
+        "rev": "f29fb070f1df3a9a8e2750f3dc7bb79e22d76a10",
+        "type": "github"
+      },
+      "original": {
+        "owner": "tabmadi",
+        "repo": "github-project-template",
         "type": "github"
       }
     },

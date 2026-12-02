@@ -77,6 +77,8 @@ Sources:
 
 `nixpkgs` follows `nixpkgs-unstable`. A repo selects a major line by attribute, and the lock fixes the patch version. A repo that declares NixOS machines adds a second input for the current stable release, such as `nixos-26.05`, and builds every machine from it. A version that `nixpkgs` does not have comes from an overlay in `flake.nix`.
 
+No other option of the environment table survived its hard constraints, so Nix has no runner-up, per [ADR-0002](0002-tool-adoption.md).
+
 An engineer enters the dev shell with `nix develop`, or with direnv through `.envrc`.
 
 Every check is a derivation under `checks` in `flake.nix`. `nix flake check` builds each one in the Nix sandbox from the files that git tracks. So a local change that git does not track cannot make a check pass.

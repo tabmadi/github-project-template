@@ -10,11 +10,16 @@
     };
     # A new version is a new tag here.
     tabkit = {
-      url = "github:tabmadi/tabkit/v0.30.0";
+      url = "github:tabmadi/tabkit/v0.31.0";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.flake-parts.follows = "flake-parts";
       # Only the own checks of tabkit read this input, so it adds no second nixpkgs here.
       inputs.nixos-stable.follows = "nixpkgs";
+    };
+    # The template that this repo came from, per ADR-0102. It is not a flake, and flake.lock pins its commit.
+    template = {
+      url = "github:tabmadi/github-project-template";
+      flake = false;
     };
   };
 

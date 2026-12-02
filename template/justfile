@@ -4,10 +4,18 @@
 lint-scope:
     nix build ".#checks.$(nix eval --raw --impure --expr builtins.currentSystem).lint-scope" --no-link --print-build-logs
 
-# Turn a copy from the GitHub template button into a project: print the first steps, then remove template/
+# Turn a copy from the GitHub template button into a project: pin the template commit, print the first steps, then remove template/
 init:
-    @nix eval --raw ".#templates.default.welcomeText"
+    #!/usr/bin/env bash
+    set -euo pipefail
+    tree="$(git rev-parse "$(git rev-list --max-parents=0 HEAD | tail -n 1)^{tree}")"
+    source="$(tabkit-template source-url)"
+    git fetch --quiet "$source"
+    rev="$(git log --format='%H %T' FETCH_HEAD | awk -v tree="$tree" '$2 == tree { print $1; exit }')"
+    test -n "$rev" || { echo "No commit of the template matches the first commit of this copy." >&2; exit 1; }
+    just template-pin "$rev"
+    nix eval --raw ".#templates.default.welcomeText" | sed '/template-pin/d'
     git rm -r --quiet template
     sed -i '/^- A new copy starts with the steps/d' AGENTS.md
-    git add AGENTS.md
-    @echo "Removed template/ and the setup line of AGENTS.md. Follow Starting a project in README.md."
+    git add AGENTS.md flake.lock
+    echo "Pinned the template at $rev, and removed template/ and the setup line of AGENTS.md. Follow Starting a project in README.md."
