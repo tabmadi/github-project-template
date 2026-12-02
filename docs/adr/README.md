@@ -16,7 +16,6 @@ Each ADR has a one-sentence **Decides** line and ends with a flat **Rules** sect
 | [0112](0112-release-and-versioning.md) | A repo that releases has one CalVer line derived from Conventional Commits, and SemVer is kept for anything published for an outside party to pin |
 | [0202](0202-secrets.md) | No plaintext secret enters a commit, a register holds the home of each credential, and every key of a person has an offline backup |
 | [0203](0203-policy-enforcement.md) | Each rule is enforced at the earliest layer that its party cannot bypass, one layer for each class, and review holds the rest |
-| [0301](0301-data-lifecycle-privacy.md) | Every stored data category has a class and a retention, personal data is tagged in its schema, and erasure is a repeatable mechanism |
 | [0602](0602-behaviour-requirements.md) | What the code does is a list of EARS requirements with IDs, a test cites each ID, and tabkit checks the trace |
 | [0701](0701-product-design-and-discovery.md) | Product research is dated evidence with its sources, and it binds nothing until an ADR cites it |
 

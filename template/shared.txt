@@ -27,7 +27,6 @@ docs/adr/0105-editor.md
 docs/adr/0112-release-and-versioning.md
 docs/adr/0202-secrets.md
 docs/adr/0203-policy-enforcement.md
-docs/adr/0301-data-lifecycle-privacy.md
 docs/adr/0602-behaviour-requirements.md
 docs/adr/0701-product-design-and-discovery.md
 docs/adr/_template.md
