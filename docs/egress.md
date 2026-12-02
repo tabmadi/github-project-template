@@ -99,7 +99,7 @@ Use `substituters`, not `extra-substituters`. Then a missing path fails, and Nix
 
 ## The airgap level
 
-A bundle carries the mirrors across the gap. Make it on a machine with access, and load it inside the site.
+A bundle carries the mirrors across the gap. Set `TMPDIR` to a directory on disk for bundle export and import. Make it on a machine with access, and load it inside the site.
 
 On a machine with access, in a clone of the repository:
 
