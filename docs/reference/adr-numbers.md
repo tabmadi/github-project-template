@@ -98,3 +98,9 @@ This register gives each ADR number from `0000` to `0999` one topic, in every re
 | --- | --- | --- |
 | 0700 | analytics | Marketing and product analytics |
 | 0701 | product-design-and-discovery | Product design, and research as evidence |
+
+## Agents
+
+| Number | Slug | Topic |
+| --- | --- | --- |
+| 0800 | agent-workflow | How coding agents and the owner share the work: the board, the session, and the mode of each outward action |
