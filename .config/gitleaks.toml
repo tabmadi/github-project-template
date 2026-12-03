@@ -4,8 +4,8 @@
 useDefault = true
 
 # `just lint-secrets` scans the working tree, so it also reads what git ignores. These paths are
-# build output, installed dependencies, and lock files with integrity hashes. An entry for any
-# other path hides the defect that this scan looks for.
+# build output, installed dependencies, lock files with integrity hashes, and the .env file that
+# git ignores, per ADR-0202. An entry for any other path hides the defect that this scan looks for.
 [allowlist]
 paths = [
   '''(^|/)node_modules/''',
@@ -17,4 +17,5 @@ paths = [
   '''^bun\.lock$''',
   '''^bun\.nix$''',
   '''^uv\.lock$''',
+  '''^\.env$''',
 ]
