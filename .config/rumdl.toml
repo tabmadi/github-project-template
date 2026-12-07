@@ -26,3 +26,7 @@ style = "ordered"
 [MD060]
 enabled = true
 style = "compact"
+
+# A list stays tight, and only an item with a code block or a nested paragraph has blank lines around it.
+[MD076]
+allow-loose-continuation = true
