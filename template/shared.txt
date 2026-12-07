@@ -2,7 +2,7 @@
 .config/cog.toml
 .config/dprint.json
 .config/gitleaks.toml
-.config/renovate.json
+.config/renovate-global.json
 .config/rumdl.toml
 .envrc
 .gitattributes

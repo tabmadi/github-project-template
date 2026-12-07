@@ -23,7 +23,7 @@ jobs:
       RENOVATE_TOKEN: ${{ secrets.RENOVATE_TOKEN }}
       RENOVATE_PLATFORM: github
       RENOVATE_REPOSITORIES: ${{ github.repository }}
-      RENOVATE_CONFIG_FILE: .config/renovate.json
+      RENOVATE_CONFIG_FILE: .config/renovate-global.json
       # The noreply address of the repository owner, so a copy of this repo signs with its own owner.
       RENOVATE_GIT_AUTHOR: "Renovate <${{ github.repository_owner_id }}+${{ github.repository_owner }}@users.noreply.github.com>"
     steps:
