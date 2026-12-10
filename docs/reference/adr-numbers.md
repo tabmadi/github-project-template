@@ -75,6 +75,7 @@ This register gives each ADR number from `0000` to `0999` one topic, in every re
 | --- | --- | --- |
 | 0400 | frontend | The frontend stack and its conventions |
 | 0401 | internal-admin | The internal admin tool |
+| 0402 | desk | The app for planning and time over the forge's issues |
 
 ## Observability
 
