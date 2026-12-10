@@ -53,6 +53,7 @@ This register gives each ADR number from `0000` to `0999` one topic, in every re
 | 0210 | nix-cache-and-site-ca | The binary cache and the certificate authority of a site |
 | 0211 | self-hosted-mode | One machine of your own, with no orchestrator |
 | 0212 | delivery | How an app without a cluster reaches its host |
+| 0213 | deploy-strategy | How the pods of a new version replace the old ones |
 
 ## Application platform
 
