@@ -143,28 +143,6 @@
         "type": "github"
       }
     },
-    "microvm": {
-      "inputs": {
-        "nixpkgs": [
-          "tabkit",
-          "nixpkgs"
-        ],
-        "spectrum": "spectrum"
-      },
-      "locked": {
-        "lastModified": 1796148669,
-        "narHash": "sha256-fFQUHk4pH4UgU3KfdW5+FxER3kft7UjLhJDoO3Me0RA=",
-        "owner": "microvm-nix",
-        "repo": "microvm.nix",
-        "rev": "b3d2faec8b67921d5ddbd424c52bef040f5d17d7",
-        "type": "github"
-      },
-      "original": {
-        "owner": "microvm-nix",
-        "repo": "microvm.nix",
-        "type": "github"
-      }
-    },
     "niks3": {
       "inputs": {
         "nixpkgs": [
@@ -210,22 +188,6 @@
         "template": "template"
       }
     },
-    "spectrum": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1786032750,
-        "narHash": "sha256-+Ba/kIn5BjvV7PN8bWOo7RoqgTY/Yv2M7qeMf3wS2Ag=",
-        "ref": "refs/heads/main",
-        "rev": "77d2389874bb092b8dbf05ecc5b1030372e80e98",
-        "revCount": 1417,
-        "type": "git",
-        "url": "https://spectrum-os.org/git/spectrum"
-      },
-      "original": {
-        "type": "git",
-        "url": "https://spectrum-os.org/git/spectrum"
-      }
-    },
     "systems": {
       "locked": {
         "lastModified": 1776166891,
@@ -264,7 +226,6 @@
           "flake-parts"
         ],
         "git-hooks": "git-hooks",
-        "microvm": "microvm",
         "niks3": "niks3",
         "nixos-stable": [
           "nixpkgs"
@@ -274,16 +235,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1797048649,
-        "narHash": "sha256-8jnMhINatwLB1OEVUXwGdPuk2D+Qy8XO0eFiAVKzX1o=",
+        "lastModified": 1797130899,
+        "narHash": "sha256-1Kpg+3geB9701XSpXu7b/6pqzjvpgc43brU78hc+8TI=",
         "owner": "tabmadi",
         "repo": "tabkit",
-        "rev": "15b472a29a0e35ef450e383db986939843870979",
+        "rev": "db15569d6982d224ae2fa3ddc61d0cec5c1de5db",
         "type": "github"
       },
       "original": {
         "owner": "tabmadi",
-        "ref": "v0.39.1",
+        "ref": "v0.41.1",
         "repo": "tabkit",
         "type": "github"
       }
