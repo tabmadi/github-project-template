@@ -1,32 +1,35 @@
 # The labels of every repo, per ADR-0101. `just labels` makes the labels of the forge match this file and
-# .github/labels.extra.yml, which holds the labels of this repo alone.
+# .github/labels.extra.yml, which holds the labels of this repo alone. An issue holds one label of each scope.
+# `exclusive` makes a scope exclusive on Forgejo. GitHub ignores the key.
+- name: kind/feature
+  color: "22c55e"
+  description: A new capability, or a change to one
+  exclusive: true
 - name: kind/bug
   color: "d73a4a"
   description: Something does not work as documented
-- name: kind/feature
-  color: "a2eeef"
-  description: A new capability, or a change to one
-- name: kind/docs
-  color: "0075ca"
-  description: A change to the documentation only
-- name: kind/dependencies
-  color: "0366d6"
-  description: An update of a dependency
-- name: kind/maintenance
+  exclusive: true
+- name: kind/chore
   color: "bfdadc"
-  description: A change that helps the team run or maintain the project
+  description: Work that changes no product behaviour, such as infra, CI, docs, dependencies, or a meeting
+  exclusive: true
 - name: status/triage
   color: "fbca04"
-  description: New, and nobody has reviewed it yet
-- name: status/undecided
-  color: "c5def5"
-  description: Not decided yet. Do not start work on it
+  description: New, and nobody has decided on it yet
+  exclusive: true
+- name: status/todo
+  color: "60a5fa"
+  description: Decided, and nobody works on it yet
+  exclusive: true
+- name: status/doing
+  color: "f59e0b"
+  description: Someone works on it now
+  exclusive: true
+- name: status/review
+  color: "a78bfa"
+  description: Waits for a review or an approval
+  exclusive: true
 - name: status/blocked
   color: "b60205"
   description: Waits on another issue or on a person
-- name: priority/high
-  color: "e11d21"
-  description: Do it before the other open work
-- name: priority/low
-  color: "c2e0c6"
-  description: Do it when no more important work is open
+  exclusive: true

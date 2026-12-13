@@ -1,6 +1,6 @@
-name: Maintenance
-description: Improve how the project runs or is maintained
-labels: ["kind/maintenance", "status/triage"]
+name: Chore
+description: Work that changes no product behaviour, such as infra, CI, docs, dependencies, or a meeting
+labels: ["kind/chore", "status/triage"]
 assignees: []
 
 body:

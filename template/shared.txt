@@ -8,9 +8,8 @@
 .gitattributes
 .github/CODE_OF_CONDUCT.md
 .github/ISSUE_TEMPLATE/bug_report.yml
-.github/ISSUE_TEMPLATE/documentation_improvement.yml
 .github/ISSUE_TEMPLATE/feature_request.yml
-.github/ISSUE_TEMPLATE/maintenance.yml
+.github/ISSUE_TEMPLATE/chore.yml
 .github/PULL_REQUEST_TEMPLATE.md
 .github/labels.yml
 .github/renovate.json
