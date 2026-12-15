@@ -100,7 +100,7 @@ The three issue forms set `kind/feature`, `kind/bug`, or `kind/chore`, and `stat
 
 The pull request template asks for a summary, the checks that the author ran with their results, and the related issue.
 
-**CI can read and write a binary cache.** The repository variables `NIX_CACHE_URL` and `NIX_CACHE_PUBLIC_KEY` add a cache as a substituter, so a job downloads the paths that an earlier job built. After `just ci` on a push to `master`, `just cache-push` uploads the paths that the job built, with the OIDC token of the job. The push never fails the gate. Without the variables, the cache settings are empty, and the gate runs as before. The tabkit module holds the cache server and the push.
+**CI can read and write a binary cache.** The repository variables `NIX_CACHE_URL` and `NIX_CACHE_PUBLIC_KEY` add a cache as a substituter, so a job downloads the paths that an earlier job built. After `just ci` on a push to `master`, `just cache-push` uploads the paths that the job built, with the OIDC token of the job. A failed push fails the job, so the commit that left the cache short shows it. Without the variables, the cache settings are empty, and the gate runs as before. The tabkit module holds the cache server and the push.
 
 ## Consequences
 
@@ -119,7 +119,7 @@ The pull request template asks for a summary, the checks that the author ran wit
 - An issue opens with what needs to change, who it affects, and why it matters. Technical details follow.
 - A scheduled issue states how the team checks that the work is done.
 - A pull request states its verification, and uses `Closes #123` when it resolves an issue.
-- `just ci` is the only gate step after setup. A push to the binary cache may follow it, and never fails the job. `(CI: ci)`
+- `just ci` is the only gate step after setup. A push to the binary cache may follow it, and a failed push fails the job. `(CI: ci)`
 - A binary cache is turned on by repository variables, never by a value in a committed file.
 - A workflow never puts event text, such as a pull request title, directly into a `run` script. `(CI: ci)`
 - A secret never enters a commit. `(CI: lint-secrets)`
