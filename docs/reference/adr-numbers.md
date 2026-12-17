@@ -6,6 +6,7 @@ This register gives each ADR number from `0000` to `0999` one topic, in every re
 - A repo writes an ADR only for the topics it has. A number that a repo does not use stays free in that repo, and no other topic takes it.
 - A slug of `*` means any slug: the language ADR names its language.
 - A number from `1000` up is local. Each repo gives it a topic of its own, and the register does not list it.
+- A local number is 1000 plus the block of its layer, so a local data decision is `13xx`.
 - A new topic that more than one repo can share gets a row here first, with the next free number in its block.
 
 ## Foundations
