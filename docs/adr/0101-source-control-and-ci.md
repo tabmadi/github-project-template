@@ -83,6 +83,8 @@ Before the first push, `cog check` checks every commit. After it, `cog check` ch
 
 CI also checks the pull request title with `cog`, because the title becomes the squash commit. The title reaches the shell only through an environment variable. The squash commit is the title alone, with no body, like every other commit. The project setup sets this on the forge.
 
+**A title names no issue.** The forge adds the pull request reference to the squash commit, and the pull request links its issue. A commit title or a pull request title that also names the issue says the same thing twice. Only the pull request body names the issue, with a closing keyword such as `Closes #123` when the pull request resolves it.
+
 **An issue title is plain language.** It names the problem or the outcome, such as `Console shows a blank page after sign-in`. An issue can close without a pull request, so its title is not a commit title. The issue forms set the kind of request through labels. An agent that files an issue through a CLI or an API uses the fields and labels of the matching form.
 
 Issue forms ask for the context and expected result in Simple English, per [ADR-0001](0001-documentation-conventions.md). Reporters can leave the finish check for the team to write during refinement.
@@ -112,7 +114,8 @@ The pull request template asks for a summary, the checks that the author ran wit
 
 - The git hooks are declared in `flake.nix`, through tabkit.
 - Commit messages and pull request titles follow Conventional Commits with the types in `.config/cog.toml`. `(ref: Conventional Commits 1.0.0)`
-- A commit message is a title only, with no body. The squash commit of a pull request is its title only.
+- A commit message is a title only, with no body. The squash commit of a pull request is its title and the pull request reference.
+- A commit title and a pull request title name no issue and no pull request. Only the pull request body names the issue. `(CI: lint-pr-title)`
 - The labels of a repo are `.github/labels.yml` and `.github/labels.extra.yml`. No label exists on the forge that is not in them.
 - Before a label leaves the files, every issue that carries it moves to a label that stays. `just labels` deletes the label from every issue.
 - An issue title is plain language, with no Conventional Commits prefix. An issue filed through a CLI or an API uses the fields and labels of the matching form.

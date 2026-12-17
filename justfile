@@ -65,6 +65,13 @@ cache-push: in-shell
 labels: in-shell
     tabkit-labels --prune
 
+# The pull request title, which becomes the squash commit, per ADR-0101
+lint-pr-title: in-shell
+    if [[ "$PR_TITLE" =~ \#[0-9] ]]; then echo "error: the pull request title names an issue. Link the issue in the body, per ADR-0101." >&2; exit 1; fi
+    git config user.name "$GITHUB_ACTOR"
+    git config user.email "$GITHUB_ACTOR@users.noreply.github.com"
+    cog --config .config/cog.toml verify "$PR_TITLE"
+
 # Run Renovate over this repository, per ADR-0102. The renovate workflow calls it
 ci-renovate: in-shell
     nix run --inputs-from . nixpkgs#renovate
