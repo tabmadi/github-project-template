@@ -17,6 +17,7 @@ This register gives each ADR number from `0000` to `0999` one topic, in every re
 | 0001 | documentation-conventions | The house style for every text |
 | 0002 | tool-adoption | The tiers of a tool by exit cost, and the tool register |
 | 0003 | naming-and-identifiers | The names and identifiers of resources |
+| 0004 | periodic-review | The review of the whole repo, in fixed stages |
 
 ## Toolchain and delivery
 
