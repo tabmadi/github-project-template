@@ -235,16 +235,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1797350932,
-        "narHash": "sha256-Oq+PiTSPal+l5VV7zzpb9uEZzFBfi1GqrlZ67AXDWOA=",
+        "lastModified": 1797622284,
+        "narHash": "sha256-XPnf9h/QUX52koN1f+e8SOPPj/VQM3fQ8Y5VNkT11a0=",
         "owner": "tabmadi",
         "repo": "tabkit",
-        "rev": "6fb83d710d3cfca177c02ede36cea3689544e760",
+        "rev": "be75d74489dc913db84cbf128ff832ad7a1de378",
         "type": "github"
       },
       "original": {
         "owner": "tabmadi",
-        "ref": "v0.42.0",
+        "ref": "v0.44.0",
         "repo": "tabkit",
         "type": "github"
       }

@@ -48,6 +48,7 @@ Renovate opens each pull request, the CI gate decides, and Renovate merges nothi
 ## Rules
 
 - Renovate proposes every update, and it merges nothing.
+- Every remote action in a workflow is pinned by its commit SHA, with its version in a comment. Renovate moves the pin. `(CI: lint-prose)`
 - `flake.lock` changes only through Renovate or a commit that passes the gate.
 - The input `template` of `flake.nix` pins the source repo that this repo was copied from. A shared file that differs from the pinned commit fails the gate. `(CI: ci)`
 - A shared file changes only in the source repo, and reaches this repo through `just template-sync` after the pin moves.

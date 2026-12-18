@@ -28,8 +28,8 @@ jobs:
       RENOVATE_GIT_AUTHOR: "Renovate <${{ github.repository_owner_id }}+${{ github.repository_owner }}@users.noreply.github.com>"
     steps:
       - if: env.RENOVATE_TOKEN != ''
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - if: env.RENOVATE_TOKEN != ''
-        uses: cachix/install-nix-action@v32.0.0
+        uses: cachix/install-nix-action@bb0495a1086c46893eee56f32fd192dfe4a15bb9 # v32.0.0
       - if: env.RENOVATE_TOKEN != ''
         run: nix develop --command just ci-renovate

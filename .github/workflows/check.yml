@@ -20,12 +20,12 @@ jobs:
       # A push to the binary cache authenticates with the OIDC token of the job, so no secret is stored.
       id-token: write
     steps:
-      - uses: actions/checkout@v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
       # A self-hosted runner has Nix already, so only a GitHub-hosted runner installs it.
       - if: runner.environment == 'github-hosted'
-        uses: cachix/install-nix-action@v32.0.0
+        uses: cachix/install-nix-action@bb0495a1086c46893eee56f32fd192dfe4a15bb9 # v32.0.0
         with:
           extra_nix_config: |
             extra-substituters = ${{ vars.NIX_CACHE_URL }}
