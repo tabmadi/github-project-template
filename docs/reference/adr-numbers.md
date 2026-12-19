@@ -33,7 +33,6 @@ This register gives each ADR number from `0000` to `0999` one topic, in every re
 | 0111 | monorepo | The layout and build of a monorepo |
 | 0112 | release-and-versioning | The version line, the release, and the changelog |
 | 0113 | supply-chain-security | The provenance of what the repo builds and runs |
-| 0114 | image-registry | Where built images live |
 | 0115 | work-tracking | Where the work of the repo is tracked |
 | 0116 | forge-and-pipelines | The forge and its pipelines |
 | 0117 | updates-and-setup-modes | The classes of update and the setup modes |
@@ -62,7 +61,6 @@ This register gives each ADR number from `0000` to `0999` one topic, in every re
 | Number | Slug | Topic |
 | --- | --- | --- |
 | 0300 | data | The data store and its migrations |
-| 0301 | data-lifecycle-privacy | Data classes, retention, and the rights of a data subject |
 | 0302 | temporal | Durable execution of workflows |
 | 0303 | api-contracts-and-lifecycle | API contracts, code generation, and versions |
 | 0304 | identity-and-authorization | Who a caller is, and what a caller may do |
@@ -77,16 +75,13 @@ This register gives each ADR number from `0000` to `0999` one topic, in every re
 | --- | --- | --- |
 | 0400 | frontend | The frontend stack and its conventions |
 | 0401 | internal-admin | The internal admin tool |
-| 0402 | desk | The app for planning and time over the forge's issues |
 
 ## Observability
 
 | Number | Slug | Topic |
 | --- | --- | --- |
 | 0500 | observability | Logs, metrics, and traces |
-| 0501 | operator-uis-and-dashboards | The UIs of operators and the dashboards |
 | 0502 | alerting-and-on-call | Alerts and the on-call rota |
-| 0503 | error-tracking | How errors are collected |
 
 ## Development loop
 
