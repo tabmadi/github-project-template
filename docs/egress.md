@@ -105,9 +105,11 @@ A bundle carries the mirrors across the gap. Set `TMPDIR` to a directory on disk
 
 On a machine with access, in a clone of the repository:
 
+The dev shell holds only stubs, and each tool is fetched on its first use. So the bundle also carries the package `tabkit-tools`, which holds every tool.
+
 ```sh
-nix build .#devShells.x86_64-linux.default
-nix copy --to "file://$PWD/bundle/nix?secret-key=/path/to/site.key" .#devShells.x86_64-linux.default
+nix build .#devShells.x86_64-linux.default .#packages.x86_64-linux.tabkit-tools
+nix copy --to "file://$PWD/bundle/nix?secret-key=/path/to/site.key" .#devShells.x86_64-linux.default .#packages.x86_64-linux.tabkit-tools
 nix flake archive --to "file://$PWD/bundle/nix?secret-key=/path/to/site.key"
 git bundle create bundle/repo.bundle --all
 ```

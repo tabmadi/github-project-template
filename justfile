@@ -12,6 +12,10 @@ default:
 setup:
     nix develop --command true
 
+# Fetch every tool of the dev shell now, before work offline. Otherwise each one is fetched on its first use
+tools-fetch: in-shell
+    tabkit-tools fetch
+
 # Apply every formatter
 format: in-shell
     rumdl check --fix .

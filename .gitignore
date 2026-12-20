@@ -50,6 +50,8 @@ GEMINI.md
 
 # Nix, per ADR-0100
 .direnv/
+# The roots of the lazy tools, per tabkit ADR-1500. Each one is fetched on first use.
+.tabkit/
 result
 result-*
 .pre-commit-config.yaml

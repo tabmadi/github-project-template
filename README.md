@@ -91,7 +91,7 @@ nix flake new -t github:tabmadi/github-project-template my-project
 Then follow these steps:
 
 1. In the new folder, run `git init` and `git add -A`. A flake sees only the files that git tracks.
-2. Run `nix develop`. It downloads the tools and installs the git hooks.
+2. Run `nix develop`. It installs the git hooks, and each tool downloads on its first use.
 3. Pin the template version of the copy with the command that `nix flake new` printed: `just template-pin <commit>`. ADR-0102 describes how a later template version reaches the project.
 4. Add your language tools to the dev shell in `flake.nix`, and your checks under `checks`.
 5. Fill in the `format`, `lint`, and `test` recipes in `justfile` with real commands. Keep the recipe names.
