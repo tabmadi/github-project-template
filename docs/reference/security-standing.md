@@ -1,6 +1,6 @@
 # Security standing
 
-This table shows where the repo stands on each area of security. Every repo has the same rows, so two repos compare row by row, and a gap shows here. A repo that adopts more security changes the row of that area.
+This table shows where the repo stands on each area of security. It has a row for every area, so an area that does not apply says why, and a gap shows here. When the repo adopts more security, it changes the row of that area.
 
 A decision lives in its ADR. This table records the decision and its check, per [ADR-0203](../adr/0203-policy-enforcement.md).
 

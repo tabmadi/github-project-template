@@ -42,16 +42,16 @@ The ADR that owns each mechanism decides what that mechanism does. A platform AD
 
 ### The security standing shows what holds
 
-**Every repo states its security standing in `docs/reference/security-standing.md`.** The rows are the same in every repo: the 17 chapters of OWASP ASVS 5.0, then the areas outside it. Each row states whether the area applies, the target that an ADR claims, the status, the evidence, and the date of the last check. A gap shows in that one table.
+**The repo states its security standing in `docs/reference/security-standing.md`.** It has a fixed row for each area: the 17 chapters of OWASP ASVS 5.0, then the areas outside it. Each row states whether the area applies, the target that an ADR claims, the status, the evidence, and the date of the last check. A gap shows in that one table.
 
-**A repo claims no security bar unless an ADR claims one.** The Target of a row cites that ADR. A repo that claims none writes `not claimed`, so a smaller bar reads as a decision and not as an omission.
+**The repo claims no security bar unless an ADR claims one.** The Target of a row cites that ADR. With no claim, the Target says `not claimed`, so the lack of a bar reads as a decision and not as an omission.
 
 | Option | Verdict |
 | --- | --- |
-| **One table with the same rows in every repo** | **Chosen.** A reader compares repos row by row, and a repo adopts more security one row at a time *(reasoned)* |
+| **One table with a fixed row for each area** | **Chosen.** No area goes unstated, and the repo adopts more security one row at a time *(reasoned)* |
 | The standing as prose in `SECURITY.md` | Rejected. Prose holds no status for each area, so a gap hides in a sentence *(reasoned)* |
 | The OpenSSF `SECURITY-INSIGHTS.yml` | Rejected. It records facts for tools, not a status for each area, and it would be a second copy *(reasoned)* |
-| A set of rows for each kind of repo | Rejected. Two repos then do not compare, and a repo that adds a web surface changes the shape and not a row *(reasoned)* |
+| Rows only for the areas that apply | Rejected. An area left out reads the same as an area never considered, and a new web surface changes the shape and not a row *(reasoned)* |
 
 ## Consequences
 
@@ -72,5 +72,5 @@ The ADR that owns each mechanism decides what that mechanism does. A platform AD
 - A rule carries the annotation of the layer that enforces it. Review enforces a rule with no annotation. `(ref: ADR-0001)`
 - A rule that fails in review twice gets a check at the earliest layer that can hold it.
 - No component is added whose only purpose is to enforce a rule that an existing mechanism already enforces.
-- Every repo states its security standing in `docs/reference/security-standing.md`, with the rows and columns that tabkit holds. `(CI: lint-prose)`
-- A repo claims no security bar unless an ADR claims one. A Target in the security standing cites that ADR.
+- The repo states its security standing in `docs/reference/security-standing.md`, with the rows and columns that tabkit holds. `(CI: lint-prose)`
+- The repo claims no security bar unless an ADR claims one. A Target in the security standing cites that ADR.
