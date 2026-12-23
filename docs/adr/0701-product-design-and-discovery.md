@@ -26,7 +26,9 @@ Research also goes stale without a signal. Another product changes its interface
 
 ## Decision
 
-**Research lives in `docs/product/`, in a genre of its own:** dated observations of the outside world, with their sources. Each document carries an `as-of` date.
+**Research lives in `docs/research/`, in a genre of its own:** dated observations of the outside world, with their sources. Each document carries an `as-of` date.
+
+**What the product is to be is an ADR in the `17xx` block.** Who it serves, the problem, the outcome, the scope, and the price are decisions, and each cites its research. The chain follows Teresa Torres, *Continuous Discovery Habits*. The first product ADR follows the business requirements outline of [ISO/IEC/IEEE 29148](https://www.iso.org/standard/72089.html), clause 8.2, in the [MADR](https://adr.github.io/madr/) form that records any decision.
 
 **Research binds nothing.** A finding becomes binding only when an ADR cites it in its context. From then on, the decision is the law, not the evidence.
 
@@ -47,6 +49,7 @@ Research also goes stale without a signal. Another product changes its interface
 
 ## Rules
 
-- Product research lives in `docs/product/` and carries an `as-of` date and its sources. It binds nothing until an ADR cites it.
+- Product research lives in `docs/research/` and carries an `as-of` date and its sources. It binds nothing until an ADR cites it.
+- A product decision is an ADR in the `17xx` block: who the product serves, the problem, the outcome, the scope, and the price. It cites the research behind it.
 - No research document is mandatory, and none is generated into a repo that did not ask for it.
 - Third-party screenshots and copy kept as research are not reachable from any public surface.
