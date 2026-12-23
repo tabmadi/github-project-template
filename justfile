@@ -65,7 +65,7 @@ ci:
 cache-push: in-shell
     nix-cache-push
 
-# Make the labels of the forge match .github/labels.yml, per ADR-0101. It deletes every other label
+# Make the labels of the forge match .github/labels.yml and .github/labels.extra.yml, per ADR-0101. It deletes every other label
 labels: in-shell
     tabkit-labels --prune
 

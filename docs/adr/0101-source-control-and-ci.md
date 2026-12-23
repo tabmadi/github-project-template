@@ -96,7 +96,13 @@ Issue forms ask for the context and expected result in Simple English, per [ADR-
 | `kind/` | What the work is | `feature`, `bug`, `chore` |
 | `status/` | Where the issue stands | `triage`, `todo`, `doing`, `review`, `blocked` |
 
-A `chore` is work that changes no product behaviour, such as infra, CI, docs, or dependencies. A repo adds its own labels in `.github/labels.extra.yml`. `just labels` makes the labels of the forge match both files and deletes every other label. A label that is not in a file does not exist.
+| Kind | Holds |
+| --- | --- |
+| `feature` | a new capability, or a change to one |
+| `bug` | behaviour that does not match what was decided |
+| `chore` | work that changes no product behaviour, such as infra, CI, docs, or dependencies |
+
+A repo adds its own labels in `.github/labels.extra.yml`. `just labels` makes the labels of the forge match both files and deletes every other label. A label that is not in a file does not exist.
 
 The three issue forms set `kind/feature`, `kind/bug`, or `kind/chore`, and `status/triage`. Renovate sets `kind/chore`.
 
