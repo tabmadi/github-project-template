@@ -2,7 +2,7 @@
 
 - **Status:** Accepted
 - **Related:** [ADR-0001](0001-documentation-conventions.md), [ADR-0101](0101-source-control-and-ci.md)
-- **Decides:** Each rule is enforced at the earliest layer that its party cannot bypass, one layer for each class, and review holds the rest.
+- **Decides:** Each rule is enforced at one layer, the earliest that its party cannot bypass, review holds the rest, and one table states the security standing.
 
 ## Context
 
@@ -40,6 +40,19 @@ That gap has two failure modes. A rule lands in a layer that its party can skip,
 
 The ADR that owns each mechanism decides what that mechanism does. A platform ADR with this number assigns its own layers to its classes of rule.
 
+### The security standing shows what holds
+
+**Every repo states its security standing in `docs/reference/security-standing.md`.** The rows are the same in every repo: the 17 chapters of OWASP ASVS 5.0, then the areas outside it. Each row states whether the area applies, the target that an ADR claims, the status, the evidence, and the date of the last check. A gap shows in that one table.
+
+**A repo claims no security bar unless an ADR claims one.** The Target of a row cites that ADR. A repo that claims none writes `not claimed`, so a smaller bar reads as a decision and not as an omission.
+
+| Option | Verdict |
+| --- | --- |
+| **One table with the same rows in every repo** | **Chosen.** A reader compares repos row by row, and a repo adopts more security one row at a time *(reasoned)* |
+| The standing as prose in `SECURITY.md` | Rejected. Prose holds no status for each area, so a gap hides in a sentence *(reasoned)* |
+| The OpenSSF `SECURITY-INSIGHTS.yml` | Rejected. It records facts for tools, not a status for each area, and it would be a second copy *(reasoned)* |
+| A set of rows for each kind of repo | Rejected. Two repos then do not compare, and a repo that adds a web surface changes the shape and not a row *(reasoned)* |
+
 ## Consequences
 
 ### Positive
@@ -51,6 +64,7 @@ The ADR that owns each mechanism decides what that mechanism does. A platform AD
 
 - **Review enforces the choice of layer.** A rule can sit at the wrong layer, and nothing rejects it. The annotation makes the mistake visible in a diff.
 - **A check in the gate fails open.** A check that did not run counts as passed. The class of rules that the gate holds is the class where that is acceptable.
+- **The table is only as true as its last check.** A row that nobody examined says `never`, and review keeps the Checked column honest.
 
 ## Rules
 
@@ -58,3 +72,5 @@ The ADR that owns each mechanism decides what that mechanism does. A platform AD
 - A rule carries the annotation of the layer that enforces it. Review enforces a rule with no annotation. `(ref: ADR-0001)`
 - A rule that fails in review twice gets a check at the earliest layer that can hold it.
 - No component is added whose only purpose is to enforce a rule that an existing mechanism already enforces.
+- Every repo states its security standing in `docs/reference/security-standing.md`, with the rows and columns that tabkit holds. `(CI: lint-prose)`
+- A repo claims no security bar unless an ADR claims one. A Target in the security standing cites that ADR.

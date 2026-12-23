@@ -71,14 +71,7 @@ To keep your installation secure:
 
 ## Security standing
 
-This repo claims no security bar. A project that must claim one picks a standard that fits what it builds, such as [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/) 5.0 for a web application. It states the standard and the level in an ADR, and it checks the code against them before it makes the claim.
-
-| Area | Where it is decided |
-| --- | --- |
-| Secrets | [ADR-0202](../docs/adr/0202-secrets.md): no plaintext secret in a commit, and the secret scan of [ADR-0101](../docs/adr/0101-source-control-and-ci.md) on every change |
-| Dependencies | [ADR-0102](../docs/adr/0102-dependency-updates.md): Renovate proposes every update, and the CI gate decides |
-| Where each rule is enforced | [ADR-0203](../docs/adr/0203-policy-enforcement.md) |
-| Reporting a vulnerability | this file |
+This repo claims no security bar, by decision, per [ADR-0203](../docs/adr/0203-policy-enforcement.md). [The security standing](../docs/reference/security-standing.md) shows each area of security, what applies, and where it is decided.
 
 ## Security Contacts
 
