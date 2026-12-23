@@ -1,0 +1,4 @@
+# The settings of tabkit, per ADR-0001 and ADR-0104.
+
+# Sources are kept word for word, per ADR-0701.
+exclude = ["docs/research/sources/**"]

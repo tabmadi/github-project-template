@@ -28,7 +28,13 @@ Research also goes stale without a signal. Another product changes its interface
 
 **Research lives in `docs/research/`, in a genre of its own:** dated observations of the outside world, with their sources. Each document carries an `as-of` date.
 
-**What the product is to be is an ADR in the `17xx` block.** Who it serves, the problem, the outcome, the scope, and the price are decisions, and each cites its research. The chain follows Teresa Torres, *Continuous Discovery Habits*. The first product ADR follows the business requirements outline of [ISO/IEC/IEEE 29148](https://www.iso.org/standard/72089.html), clause 8.2, in the [MADR](https://adr.github.io/madr/) form that records any decision.
+**What the product is to be is an ADR in the `17xx` block.** Who it serves, the problem, the outcome, the scope, and the price are decisions, and each cites its research. The chain follows Teresa Torres, *Continuous Discovery Habits*. Each product ADR uses the [MADR](https://adr.github.io/madr/) form, which records any decision.
+
+**`1700-product.md` says what the product is now:** who it serves, the problem, the scope, and the main flow. It holds the content of a business requirements specification, [ISO/IEC/IEEE 29148](https://www.iso.org/standard/72089.html) clause 9.3. A later product ADR that changes one of these updates it in the same change, so one page stays current.
+
+**A document from a client, a regulator, or a provider lives in `docs/research/sources/`, word for word.** Each original sits beside its translation, and the original wins when they differ. A change corrects only a translation error or removes a credential. The linters skip this folder and no other. A summary in `docs/research/` gives each requirement of a source an ID and the section it came from, so an ADR can cite it.
+
+**The words the product adopts live in `docs/reference/glossary.md`.** Each row holds a term, its meaning, and the words not to use for it, like the preferred and deprecated terms of ISO 10241-1. Research records the words of a domain as it finds them. Only the glossary adopts one.
 
 **Research binds nothing.** A finding becomes binding only when an ADR cites it in its context. From then on, the decision is the law, not the evidence.
 
@@ -46,10 +52,15 @@ Research also goes stale without a signal. Another product changes its interface
 ### Negative and Risks
 
 - **Research goes stale without a signal.** The `as-of` date is the only mitigation, and review holds it.
+- **`1700-product.md` changes after it is accepted,** unlike other ADRs in the MADR practice. The gain is one current page of the product. Git keeps each earlier version.
+- **The linters do not check a source,** so a style fault in a translation stays.
 
 ## Rules
 
 - Product research lives in `docs/research/` and carries an `as-of` date and its sources. It binds nothing until an ADR cites it.
 - A product decision is an ADR in the `17xx` block: who the product serves, the problem, the outcome, the scope, and the price. It cites the research behind it.
+- `1700-product.md` states who the product serves, the problem, the scope, and the main flow. A product ADR that changes one of them updates it in the same change.
+- A document from a client, a regulator, or a provider lives word for word in `docs/research/sources/`, beside its translation, and the original wins. The linters skip that folder and no other.
+- The words the product adopts live in `docs/reference/glossary.md`, each with its meaning and the words not to use.
 - No research document is mandatory, and none is generated into a repo that did not ask for it.
 - Third-party screenshots and copy kept as research are not reachable from any public surface.

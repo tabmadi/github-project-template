@@ -59,7 +59,8 @@ Open the folder in Zed, and run `direnv allow` once. Zed suggests its Nix extens
 │   ├── cog.toml            Commit types
 │   ├── dprint.json         JSON, TOML, and YAML format rules
 │   ├── gitleaks.toml       Secret scan rules
-│   └── rumdl.toml          Markdown rules
+│   ├── rumdl.toml          Markdown rules
+│   └── tabkit.toml         Prose rules, and the paths they skip
 ├── .github/
 │   ├── ISSUE_TEMPLATE/     Bug, feature, documentation, and maintenance forms
 │   ├── workflows/check.yml The CI gate: just ci
