@@ -1,6 +1,6 @@
 # ADR numbers
 
-This register gives each ADR number from `0000` to `0999` one topic, in every repo that uses the convention of [ADR-0000](../adr/0000-foundations.md). A reader moves between repos and finds the same topic under the same number.
+This register gives each ADR number from `0000` to `0999` one topic, per [ADR-0000](../adr/0000-foundations.md). A reader finds a topic under its number, with no search.
 
 - A number in this register has one slug and one topic. A repo that writes an ADR on that topic uses that number and that slug.
 - A repo writes an ADR only for the topics it has. A number that a repo does not use stays free in that repo, and no other topic takes it.

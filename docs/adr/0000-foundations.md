@@ -65,12 +65,12 @@ This repo holds the community health files, the issue and pull request forms, a 
 
 **The `Rules` section is a flat list,** so a grep over all ADRs finds every convention.
 
-**The number of an ADR names its topic.** A number has the same topic in every repo that uses the convention, so a reader moves between repos without a lookup. `docs/reference/adr-numbers.md` gives each number from 0000 to 0999 one slug and one topic. A repo writes an ADR only for the topics it has.
+**The number of an ADR names its topic.** A number has one fixed topic, so a reader finds a decision by its number, with no search. `docs/reference/adr-numbers.md` gives each number from 0000 to 0999 one slug and one topic. A repo writes an ADR only for the topics it has.
 
 | Numbers | Block |
 | --- | --- |
 | 0000 to 0099 | Foundations: the repo, the house style, tool adoption, and names |
-| 0100 to 0199 | Toolchain and delivery. 0100 to 0109 are the shared toolchain of every repo, and 0110 is the language |
+| 0100 to 0199 | Toolchain and delivery. 0100 to 0109 are the shared toolchain, and 0110 is the language |
 | 0200 to 0299 | Infrastructure, secrets, and enforcement |
 | 0300 to 0399 | The application platform and its data |
 | 0400 to 0499 | Interfaces |

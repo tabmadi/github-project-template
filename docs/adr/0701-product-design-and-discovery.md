@@ -22,7 +22,7 @@ Research also goes stale without a signal. Another product changes its interface
 | --- | --- | --- | --- | --- |
 | **Dated research in its own genre, which binds nothing until an ADR cites it** | **Yes** | **Yes** | **Yes** | **Chosen** *(reasoned)* |
 | Research inside the ADRs | Yes | No. The ADR outlives the evidence | Yes | Rejected on driver 2. An ADR cites the evidence instead *(reasoned)* |
-| A fixed set of research documents in every repo | No. A required document reads as a requirement | Yes | No | Rejected on drivers 1 and 3 *(reasoned)* |
+| A fixed set of research documents | No. A required document reads as a requirement | Yes | No | Rejected on drivers 1 and 3 *(reasoned)* |
 
 ## Decision
 
