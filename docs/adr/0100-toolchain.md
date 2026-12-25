@@ -96,7 +96,7 @@ A repo uses the layers of Nix that its kind needs:
 
 ## Consequences
 
-- Every engineer runs Linux, on x86-64 or ARM, and installs Nix with flakes. Linux is the one supported platform, as Zed is the one supported editor. A person on macOS or WSL owns any gap.
+- Every engineer installs Nix with flakes. The template is built and tested on one Linux x86-64 laptop. Another OS or CPU may need small changes, and the team that adopts the template makes them. Zed is the editor with a committed config.
 - The first `nix develop` downloads every tool. Each later run reuses the store.
 - CI downloads every tool on each run unless the workflow has a binary cache.
 - A change to a shared hook or check reaches the repo only when the tabkit input moves to a new tag.
@@ -105,7 +105,7 @@ A repo uses the layers of Nix that its kind needs:
 
 ## Rules
 
-- Linux, on x86-64 and ARM, is the one supported platform. No file works around another one.
+- The flake builds for `x86_64-linux` only. No file works around another OS or CPU.
 - Every tool comes from the dev shell of `flake.nix`, never from a second version manager.
 - `flake.lock` is committed. Renovate updates it, and the CI gate decides.
 - Every check is a derivation under `checks` in `flake.nix`. `(CI: ci)`
