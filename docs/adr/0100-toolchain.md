@@ -1,6 +1,7 @@
 # ADR-0100: Toolchain
 
 - **Status:** Accepted
+- **Related:** [ADR-0002](0002-tool-adoption.md)
 - **Decides:** Nix with flakes pins every tool and runs every check through tabkit, with the tools on `nixpkgs-unstable` and NixOS machines on stable NixOS.
 
 ## Context
@@ -16,7 +17,7 @@ A repo can also hold more than one language, ship artifacts, or run its own mach
 
 ## Decision drivers
 
-1. **Exact.** One lock pins each tool and every library under it, on every machine and in CI.
+1. **Pinned.** One lock pins each tool and every library under it, on every machine and in CI.
 2. **One mechanism.** The same tool pins the dev tools, builds the artifacts, and describes the machines.
 3. **Same checks everywhere.** A check runs the same way on a laptop and in CI, from the files that git tracks.
 4. **Native.** Linux runs the tools directly, with no container or VM in the daily loop.
@@ -26,14 +27,15 @@ A repo can also hold more than one language, ship artifacts, or run its own mach
 
 ### The environment
 
-| Option | 1 Exact | 2 One mechanism | 3 Same checks | 4 Native | 5 Packages | Verdict |
+| Option | 1 Pinned | 2 One mechanism | 3 Same checks | 4 Native | 5 Packages | Verdict |
 | --- | --- | --- | --- | --- | --- | --- |
-| A version manager, such as mise or asdf | Versions only. A tool links against the libraries of the machine | Tools only | No sandbox | Yes | Yes | Rejected on driver 1 |
-| Dev Containers | Only when the image is built from pins | Tools only | Yes | A container in the daily loop and in the editor | Yes | Rejected on drivers 2 and 4 |
-| devbox, Flox, or devenv | Yes, through Nix | Nix underneath, behind a second config | Partly | Yes | The Nix set | Rejected. Each adds a layer with its own config on top of Nix |
-| pixi | Yes, through conda-forge | Tools and environments, no machines | No sandbox | Yes | conda-forge | Rejected on drivers 2 and 3 |
-| Guix | Yes | Yes | Yes | Linux only | Smaller than the Nix set | Rejected on drivers 4 and 5 |
-| **Nix with flakes** | **Yes** | **Packages, images, and machines** | **`nix flake check` in the sandbox** | **Yes** | **The largest set** | **Chosen** |
+| A version manager, such as mise or asdf | Versions only. A tool links against the libraries of the machine *(reasoned)* | Tools only | No sandbox | Yes | Yes | Rejected on driver 1 |
+| Dev Containers | Only when the image is built from pins | Tools only *(reasoned)* | Yes | A container in the daily loop and in the editor *(reasoned)* | Yes | Rejected on drivers 2 and 4 |
+| devbox or Flox | Yes, through Nix | Nix underneath, behind a second config in its own format *(documented)* | Partly | Yes | The Nix set | Rejected. Each adds a layer with its own config on top of Nix |
+| devenv | Yes, through Nix | Nix underneath, behind a second config in the Nix language *(documented)* | Partly | Yes | The Nix set | Rejected, and the runner-up. It adds a layer on top of Nix, but it keeps the Nix lock and store |
+| pixi | Yes, through conda-forge | Tools and environments, no machines *(documented)* | No sandbox *(documented)* | Yes | conda-forge | Rejected on drivers 2 and 3 |
+| Guix | Yes | Yes | Yes | Yes | Smaller than the Nix set *(documented)* | Rejected on driver 5 |
+| **Nix with flakes** | **Yes** | **Packages, images, and machines** | **`nix flake check` in the sandbox** | **Yes** | **The largest set** *(documented)* | **Chosen** |
 
 Sources:
 
@@ -43,7 +45,7 @@ Sources:
 
 ### Flakes
 
-Upstream Nix still marks flakes as experimental, with no date to change that. Determinate Nix treats them as stable. In the 2025 community survey, 78.9 percent of the users of an experimental feature use flakes. A flake gives one lock file and one entry point for checks, so this repo uses flakes, and any Nix with flakes enabled runs it.
+Upstream Nix marks flakes as experimental, with no date to change that. Determinate Nix treats them as stable. In the 2025 community survey, 78.9 percent of the users of an experimental feature use flakes. A flake gives one lock file and one entry point for checks, so this repo uses flakes, and any Nix with flakes enabled runs it.
 
 Sources:
 
@@ -55,10 +57,10 @@ Sources:
 
 | Option | Merges outputs without glue code | Shares code across repos | Verdict |
 | --- | --- | --- | --- |
-| A plain flake | No. Each output is written for each system | Only by copy | Rejected |
-| flake-utils | It loops over systems only | Only by copy | Rejected |
-| A copy of the shared Nix code in each repo | Not applicable | A copy drifts, and a fix reaches no other repo | Rejected |
-| **flake-parts, with the tabkit module pinned by a tag** | **Yes, a module system** | **Yes. A fix reaches each repo with a new tag** | **Chosen** |
+| A plain flake | No. Each output is written for each system *(reasoned)* | Only by copy | Rejected |
+| flake-utils | It loops over systems only *(documented)* | Only by copy | Rejected |
+| A copy of the shared Nix code in each repo | Not applicable | A copy drifts, and a fix reaches no other repo *(reasoned)* | Rejected |
+| **flake-parts, with the tabkit module pinned by a tag** | **Yes, a module system** *(documented)* | **Yes. A fix reaches each repo with a new tag** | **Chosen** |
 
 Sources:
 
@@ -68,8 +70,8 @@ Sources:
 
 | Option | Current tools | Fixes without a release upgrade | Verdict |
 | --- | --- | --- | --- |
-| The stable release, such as `nixos-26.05` | The versions of the release, older for its six months | Security fixes only | Rejected for dev tools. A machine of NixOS follows a stable release |
-| **`nixpkgs-unstable`** | **Yes** | **Every fix, through the lock** | **Chosen. The lock keeps it exact, and the gate decides each update** |
+| The stable release, such as `nixos-26.05` | The versions of the release, older for its six months *(reasoned)* | Security fixes only | Rejected for dev tools. A machine of NixOS follows a stable release |
+| **`nixpkgs-unstable`** | **Yes** *(reasoned)* | **Every fix, through the lock** | **Chosen. The lock keeps it pinned, and the gate decides each update** |
 
 ## Decision
 
@@ -77,7 +79,7 @@ Sources:
 
 `nixpkgs` follows `nixpkgs-unstable`. A repo selects a major line by attribute, and the lock fixes the patch version. A repo that declares NixOS machines adds a second input for the current stable release, such as `nixos-26.05`, and builds every machine from it. A version that `nixpkgs` does not have comes from an overlay in `flake.nix`.
 
-No other option of the environment table survived its hard constraints, so Nix has no runner-up, per [ADR-0002](0002-tool-adoption.md).
+devenv is the runner-up of Nix, per [ADR-0002](0002-tool-adoption.md). It keeps the Nix lock and store, and its config is in the Nix language, so a move to it keeps every pin.
 
 An engineer enters the dev shell with `nix develop`, or with direnv through `.envrc`.
 
@@ -96,7 +98,7 @@ A repo uses the layers of Nix that its kind needs:
 
 ## Consequences
 
-- Every engineer installs Nix with flakes. This repo is built and tested on one Linux x86-64 laptop. Another OS or CPU may need small changes, and the team that owns the repo makes them. Zed is the editor with a committed config.
+- Every engineer installs Nix with flakes. This repo is built and tested on one Linux x86-64 laptop. Another OS or CPU may need small changes, and the team that owns the repo makes them.
 - The first `nix develop` downloads every tool. Each later run reuses the store.
 - CI downloads every tool on each run unless the workflow has a binary cache.
 - A change to a shared hook or check reaches the repo only when the tabkit input moves to a new tag.

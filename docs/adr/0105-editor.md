@@ -1,6 +1,7 @@
 # ADR-0105: Editor
 
 - **Status:** Accepted
+- **Related:** [ADR-0100](0100-toolchain.md)
 - **Decides:** Zed is the supported editor, with committed project settings, and no check depends on an editor.
 
 ## Context
@@ -20,10 +21,10 @@ A repo can support one editor fully and still let every engineer use another one
 
 | Option | 1 The dev shell | 2 Project settings | 3 Open | 4 One setup | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| VS Code | Through a direnv extension | `.vscode/` mixes the project and the person | The core is open, the build and the store are not | Yes | Rejected on drivers 1 and 2 |
-| A JetBrains IDE | Through a plugin | Project files hold personal state | No | Yes | Rejected on drivers 2 and 3 |
-| Neovim or Helix | Yes | Yes | Yes | No. Each engineer builds a different setup | Rejected on driver 4 |
-| **Zed** | **Through direnv, with no plugin** | **Plain files in `.zed/`** | **Yes** | **Yes** | **Chosen** |
+| VS Code | Through a direnv extension *(documented)* | `.vscode/` mixes the project and the person *(reasoned)* | The core is open, the build and the store are not | Yes | Rejected on drivers 1 and 2 |
+| A JetBrains IDE | Through a plugin | Project files hold personal state *(reasoned)* | No *(documented)* | Yes | Rejected on drivers 2 and 3 |
+| Neovim or Helix | Yes | Yes | Yes | No. Each engineer builds a different setup *(reasoned)* | Rejected on driver 4 |
+| **Zed** | **Through direnv, with no plugin** *(documented)* | **Plain files in `.zed/`** | **Yes** | **Yes** | **Chosen** |
 
 Sources:
 
@@ -32,7 +33,7 @@ Sources:
 
 ## Decision
 
-`.zed/settings.json` formats on save only with the formatters of the repo, so Zed and `just format` agree. It selects the language servers from the dev shell. A language that pins its own server in the packages of the repo, such as TypeScript, runs that server instead. It also holds the typing rules: two spaces, a final newline, and no trailing whitespace outside Markdown. `.zed/tasks.json` runs the `just` recipes.
+`.zed/settings.json` formats on save only with the formatters of the repo, so Zed and `just format` agree. It selects the language servers from the dev shell. A language that pins its own server in the packages of the repo, such as TypeScript, runs that server instead. It also holds the typing rules: two spaces unless the formatter of a language sets another indent, a final newline, and no trailing whitespace outside Markdown. `.zed/tasks.json` runs the `just` recipes.
 
 Other editors use the same dev shell with no committed config. `just format` fixes what they get wrong.
 

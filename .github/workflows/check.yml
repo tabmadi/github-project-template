@@ -1,6 +1,6 @@
 # The CI gate. It runs `just ci` inside the dev shell, the same command as the pre-push hook.
 # The repository variables NIX_CACHE_URL and NIX_CACHE_PUBLIC_KEY turn on a binary cache, per ADR-0101.
-# Without them, each line of the cache is empty and the gate runs as before.
+# Without them, each line of the cache is empty and the gate runs with no cache.
 
 name: check
 
@@ -23,7 +23,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-      # A self-hosted runner has Nix already, so only a GitHub-hosted runner installs it.
+      # A self-hosted runner has Nix, so only a GitHub-hosted runner installs it.
       - if: runner.environment == 'github-hosted'
         uses: cachix/install-nix-action@bb0495a1086c46893eee56f32fd192dfe4a15bb9 # v32.0.0
         with:

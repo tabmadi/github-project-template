@@ -1,6 +1,7 @@
 # ADR-0001: Documentation conventions
 
 - **Status:** Accepted
+- **Related:** [ADR-0100](0100-toolchain.md), [ADR-0602](0602-behaviour-requirements.md)
 - **Decides:** The house style for every text in the repo: Simple English on the ASD-STE100 model.
 
 ## Context
@@ -82,7 +83,7 @@ Every repo uses these terms with one meaning. A repo names only the environments
 | --- | --- | --- |
 | environment | A set of running systems with its own secrets and its own data | |
 | `local` | The environment on the machine of one engineer. Each engineer has one, and recreates it freely | development environment |
-| inner loop | The tier of `local` for daily work. The code under change runs natively, and stand-ins can replace what does not change | inner loop |
+| inner loop | The tier of `local` for daily work. The code under change runs natively, and stand-ins can replace what does not change | |
 | full tier | The tier of `local` that runs the configuration of the deployed environments, with only the local values | production-like ephemeral environment |
 | CI | The checks after a push. They include the same `just ci` that runs on the machine of the engineer | outer loop |
 | `dev` | The first deployed environment, which the team shares | development, integration |
@@ -118,7 +119,7 @@ The em dash, the en dash, the ellipsis, curly quotes, and emoji appear in no tra
 | Banned | Example | Write instead |
 | --- | --- | --- |
 | Chronology | `we moved to X`, `previously Y` | What is true now. Git holds the history |
-| Intensifiers | `very`, `really`, `simply`, `just`, `clearly` | Nothing |
+| Intensifiers | `very`, `really`, `simply`, `just`, `clearly`, `exact`, `exactly`, `honest`, `honestly`, `load-bearing` | Nothing |
 | Hedges | `basically`, `generally`, `typically` | A decision |
 | Meta-commentary | `Note that`, `This section explains` | The thing itself |
 | Planned work | A `Follow-ups` list, a roadmap, a `TODO` with no issue | Nothing. State the rule and stop |

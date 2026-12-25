@@ -1,6 +1,7 @@
 # ADR-0103: Tasks
 
 - **Status:** Accepted
+- **Related:** [ADR-0100](0100-toolchain.md)
 - **Decides:** `just` runs every task, and the recipe names `setup`, `format`, `lint`, `test`, `check`, and `ci` are a contract.
 
 ## Context
@@ -18,13 +19,13 @@ Nix decides what is installed, per [ADR-0100](0100-toolchain.md). Something must
 
 | Option | 1 Commands | 2 Readable | 3 One binary | 4 Maintained | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| Make | A build system of file targets, used as a runner | Tab and whitespace rules | Yes | Yes | Rejected on drivers 1 and 2 |
-| Task, from a YAML Taskfile | Yes | A short recipe grows in YAML | Yes | Yes | Rejected on driver 2 |
-| npm scripts | Yes | One line of JSON per task | Needs Node.js | Yes | Rejected on driver 3 |
-| Flake apps, with `nix run .#task` | No arguments or dependencies | Nix code | Yes | Yes | Rejected. Each run also waits for an evaluation |
-| mise tasks | Yes | Yes | Yes | Yes | Rejected. mise is also a version manager, and that role overlaps with Nix |
-| Earthly | Builds in containers | Yes | Needs a container runtime | No. Active development stopped in 2025 | Rejected on drivers 3 and 4 |
-| **`just`** | **Recipes with arguments, dependencies, and doc comments** | **Yes** | **Yes** | **Yes** | **Chosen** |
+| Make | A build system of file targets, used as a runner *(documented)* | Tab and whitespace rules *(documented)* | Yes | Yes | Rejected on drivers 1 and 2 |
+| Task, from a YAML Taskfile | Yes | A short recipe grows in YAML *(reasoned)* | Yes | Yes | Rejected on driver 2 |
+| npm scripts | Yes | One line of JSON per task | Needs Node.js *(reasoned)* | Yes | Rejected on driver 3 |
+| Flake apps, with `nix run .#task` | No arguments or dependencies *(reasoned)* | Nix code | Yes | Yes | Rejected. Each run also waits for an evaluation |
+| mise tasks | Yes | Yes | Yes | Yes | Rejected. mise is also a version manager, and that role overlaps with Nix *(reasoned)* |
+| Earthly | Builds in containers | Yes | Needs a container runtime *(documented)* | No. Active development stopped in 2025 *(documented)* | Rejected on drivers 3 and 4 |
+| **`just`** | **Recipes with arguments, dependencies, and doc comments** *(documented)* | **Yes** | **Yes** | **Yes** | **Chosen** |
 
 Sources:
 

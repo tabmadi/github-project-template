@@ -1,6 +1,7 @@
 # ADR-0102: Dependency updates
 
 - **Status:** Accepted
+- **Related:** [ADR-0101](0101-source-control-and-ci.md)
 - **Decides:** Renovate proposes every update to `flake.lock`, the language lock files, and the GitHub Actions, and the CI gate decides.
 
 ## Context
@@ -20,9 +21,9 @@ An update tool proposes a change. The gate of [ADR-0101](0101-source-control-and
 
 | Option | 1 Every lock | 2 Grouping | 3 Schedule | Verdict |
 | --- | --- | --- | --- | --- |
-| By hand, with `nix flake update` | Yes, when someone remembers | Not applicable | No | Rejected. The pins go stale |
-| Dependabot | `flake.lock` since April 2026, with no update of pinned references in `flake.nix` and no security updates for Nix | Yes | Yes | Rejected on driver 1 |
-| **Renovate** | **The nix manager and the lock file maintenance cover `flake.lock`. It also updates the language locks and the Actions** | **Yes** | **Yes** | **Chosen** |
+| By hand, with `nix flake update` | Yes, when someone remembers *(reasoned)* | Not applicable | No | Rejected. The pins go stale |
+| Dependabot | `flake.lock` since April 2026, with no update of pinned references in `flake.nix` and no security updates for Nix *(documented)* | Yes | Yes | Rejected on driver 1 |
+| **Renovate** | **The nix manager and the lock file maintenance cover `flake.lock`. It also updates the language locks and the Actions** *(documented)* | **Yes** | **Yes** | **Chosen** |
 
 Sources:
 
@@ -31,9 +32,9 @@ Sources:
 
 ## Decision
 
-`.github/renovate.json` turns on the nix manager and the weekly lock file maintenance. Every pull request comes before 6 a.m. on Monday. A major version comes alone. Minor and patch updates of the pinned inputs and the Actions come in one pull request.
+`.github/renovate.json` turns on the nix manager and the weekly lock file maintenance. The schedule opens each update pull request before 6 a.m. on Monday. A major version comes alone. Minor and patch updates of the pinned inputs and the Actions come in one pull request.
 
-A weekly `renovate` workflow runs Renovate in the dev shell, with the `RENOVATE_TOKEN` secret. After each update, `just deps-sync` writes the files that follow the dependencies, so the pull request can pass the gate.
+A scheduled `renovate` workflow runs Renovate in the dev shell, with the `RENOVATE_TOKEN` secret. After each update, `just deps-sync` writes the files that follow the dependencies, so the pull request can pass the gate.
 
 Renovate opens each pull request, the CI gate decides, and Renovate merges nothing.
 

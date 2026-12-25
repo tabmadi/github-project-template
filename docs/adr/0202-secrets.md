@@ -30,7 +30,9 @@ Sources:
 
 ## Decision
 
-**No plaintext secret enters a commit.** The secret scan of [ADR-0101](0101-source-control-and-ci.md) checks every staged change and the whole tree. A value that a program needs comes from the environment, an untracked `.env` file, or an encrypted file that the repo's platform ADR names.
+**No plaintext secret enters a commit.** The secret scan of [ADR-0101](0101-source-control-and-ci.md) checks every staged change and the whole tree. A value that a program needs comes from the environment or from a file that git ignores, such as `.env`. A platform ADR with this number can also name an encrypted file that git tracks.
+
+**A platform also scans the whole git history in its gate.** The tree scan checks that the next change is clean. The history scan finds an old secret that was committed and never rotated, because a later commit does not remove it. The gate runs it from a checkout that holds every commit.
 
 **A credential that no machine reads has a row in `docs/reference/credential-register.md`.** The row names the credential and its home, never its value.
 

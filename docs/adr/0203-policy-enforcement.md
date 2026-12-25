@@ -6,7 +6,7 @@
 
 ## Context
 
-A repo has several layers that can enforce a rule: the editor, the git hooks, the CI gate, the permissions of a tool or an agent, a runtime check, and review. Each ADR decides how to check its own rules. None decides which layer may hold which class of rule.
+A repo has several layers that can enforce a rule: the editor, the git hooks and the CI gate of [ADR-0101](0101-source-control-and-ci.md), the permissions of a tool or an agent, a runtime check, and review. Each ADR decides how to check its own rules. None decides which layer may hold which class of rule.
 
 That gap has two failure modes. A rule lands in a layer that its party can skip, so it is advice, not enforcement. Or a rule lands in two layers, and the second copy drifts from the first until nobody trusts either.
 
@@ -30,7 +30,7 @@ That gap has two failure modes. A rule lands in a layer that its party can skip,
 
 **A rule is enforced at the earliest layer that its constrained party cannot bypass.** Earliest, because early feedback is cheap. Cannot bypass, because that makes it enforcement and not advice. When the two conflict, the layer that cannot be bypassed wins.
 
-**A rule appears at one layer.** The losing layer does not carry a weaker copy for feedback. A second check is allowed only when it has a different subject. A lint of a file that a person edits and a runtime check of what the file produced are two subjects, not two copies.
+**A rule appears at one layer.** The losing layer does not carry a weaker copy for feedback. A second check is allowed only when it has a different subject. A lint of a file that a person edits and a runtime check of what the file produced are two subjects, not two copies. A git hook that runs the same recipe or tool config as the gate is the same check, run earlier. It is not a second copy. The rule bans a second implementation.
 
 **A rule names its layer.** In the `Rules` list, `(CI: <task>)` names a check of the gate and `(enforced: <mechanism>)` names a runtime or permission layer, per [ADR-0001](0001-documentation-conventions.md). Review enforces a rule with no annotation.
 
@@ -64,11 +64,11 @@ The ADR that owns each mechanism decides what that mechanism does. A platform AD
 
 - **Review enforces the choice of layer.** A rule can sit at the wrong layer, and nothing rejects it. The annotation makes the mistake visible in a diff.
 - **A check in the gate fails open.** A check that did not run counts as passed. The class of rules that the gate holds is the class where that is acceptable.
-- **The table is only as true as its last check.** A row that nobody examined says `never`, and review keeps the Checked column honest.
+- **The table is only as true as its last check.** A row that nobody examined says `never`, and review keeps the Checked column true.
 
 ## Rules
 
-- Every rule is enforced at exactly one layer: the earliest layer that its constrained party cannot bypass. A second copy at another layer is not added for feedback.
+- Every rule is enforced at one layer: the earliest layer that its constrained party cannot bypass. A second implementation at another layer is not added for feedback. A hook that runs the same recipe or tool config as the gate is the same check run earlier, not a second copy.
 - A rule carries the annotation of the layer that enforces it. Review enforces a rule with no annotation. `(ref: ADR-0001)`
 - A rule that fails in review twice gets a check at the earliest layer that can hold it.
 - No component is added whose only purpose is to enforce a rule that an existing mechanism already enforces.

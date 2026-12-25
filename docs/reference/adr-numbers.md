@@ -21,6 +21,8 @@ This register gives each ADR number from `0000` to `0999` one topic, per [ADR-00
 
 ## Toolchain and delivery
 
+0100 to 0105 are the shared toolchain of every repo, and 0110 is the language of the repo.
+
 | Number | Slug | Topic |
 | --- | --- | --- |
 | 0100 | toolchain | The environment that pins every tool |
@@ -55,6 +57,7 @@ This register gives each ADR number from `0000` to `0999` one topic, per [ADR-00
 | 0211 | self-hosted-mode | One machine of your own, with no orchestrator |
 | 0212 | delivery | How an app without a cluster reaches its host |
 | 0213 | deploy-strategy | How the pods of a new version replace the old ones |
+| 0214 | dns-zone | The DNS records of the domain, as code |
 
 ## Application platform
 
@@ -63,9 +66,9 @@ This register gives each ADR number from `0000` to `0999` one topic, per [ADR-00
 | 0300 | data | The data store and its migrations |
 | 0302 | temporal | Durable execution of workflows |
 | 0303 | api-contracts-and-lifecycle | API contracts, code generation, and versions |
-| 0304 | identity-and-authorization | Who a caller is, and what a caller may do |
-| 0305 | edge-auth-and-traffic-policy | Authentication and traffic rules at the edge |
-| 0306 | trust-tiers-and-urls | Trust tiers and the structure of URLs |
+| 0304 | identity-and-authorization | Who a caller is, what a caller may do, the edge that checks it, and the origin of each surface |
+| 0305 | retired | Merged into 0304 |
+| 0306 | retired | Merged into 0304 |
 | 0307 | outbound-email | Email that the system sends |
 | 0308 | web-framework | The web framework of an app and its scope |
 

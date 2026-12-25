@@ -1,6 +1,7 @@
 # ADR-NNNN: Title
 
 - **Status:** Accepted
+- **Related:** Each ADR that the body cites, as a link. Delete the line if the body cites none.
 - **Decides:** One sentence that names what this ADR settles.
 
 <!-- Write to ADR-0001. Delete this comment before you merge. -->
@@ -18,12 +19,13 @@ The facts that make a decision necessary.
 
 | Option | Driver 1 | Driver 2 | Verdict |
 | --- | --- | --- | --- |
-| An option | How it meets driver 1 | How it meets driver 2 | Rejected, and why |
-| **The chosen option** | How it meets driver 1 | How it meets driver 2 | **Chosen, and why** |
+| An option | How it fails driver 1 *(documented)* | How it meets driver 2 | Rejected on driver 1 |
+| **The chosen option** | **How it meets driver 1** *(reasoned)* | **How it meets driver 2** | **Chosen, and why** |
 
 Sources:
 
 - A claim of the table, with a link to the page that states it. A claim without a source is reasoning.
+- The cell that decides a row has a grade: *(measured)*, *(documented)*, or *(reasoned)*, per ADR-0002.
 
 ## Decision
 

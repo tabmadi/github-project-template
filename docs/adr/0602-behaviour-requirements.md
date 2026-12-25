@@ -1,12 +1,11 @@
 # ADR-0602: Behaviour requirements
 
 - **Status:** Accepted
-- **Related:** [ADR-0001](0001-documentation-conventions.md)
 - **Decides:** What the code does is a list of EARS requirements with IDs, a test cites each ID, and tabkit checks the trace.
 
 ## Context
 
-Four questions about a repo need a home. An ADR says why the repo works as it does. A contract or a type gives the exact shape of the data. A guide says how a person does a task. The fourth question has no home: what the code does. Examples are which caller gets refused, and what a rejected request leaves behind.
+Four questions about a repo need a home. An ADR says why the repo works as it does. A contract or a type gives the shape of the data. A guide says how a person does a task. The fourth question has no home: what the code does. Examples are which caller gets refused, and what a rejected request leaves behind.
 
 Prose that describes behaviour drifts from the code, because nothing checks it. A test checks behaviour, but a reader cannot scan a test suite for the rules it holds.
 

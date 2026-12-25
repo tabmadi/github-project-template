@@ -57,7 +57,7 @@ test:
 # The fast gate: run it before you finish a change
 check: lint test
 
-# Run exactly what CI runs: every check of flake.nix, in the Nix sandbox
+# Run every check of flake.nix in the Nix sandbox, as CI does
 ci:
     nix flake check --print-build-logs --max-jobs auto
 

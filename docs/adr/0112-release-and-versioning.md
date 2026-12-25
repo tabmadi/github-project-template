@@ -1,7 +1,7 @@
 # ADR-0112: Release and versioning
 
 - **Status:** Accepted
-- **Related:** [ADR-0101](0101-source-control-and-ci.md), [ADR-0103](0103-tasks.md)
+- **Related:** [ADR-0101](0101-source-control-and-ci.md)
 - **Decides:** A repo that releases has one CalVer line derived from Conventional Commits, and SemVer is kept for anything published for an outside party to pin.
 
 ## Context
@@ -21,7 +21,7 @@ A repo that gives each part its own version line has many numbers that nobody ke
 
 ## Considered options
 
-| Option | 1 One version | 2 Honest promise | 3 No new tool | Verdict |
+| Option | 1 One version | 2 Promise to its reader | 3 No new tool | Verdict |
 | --- | --- | --- | --- | --- |
 | **One CalVer line for the repo, and SemVer only for what an outside party pins** | **Yes** | **Yes. A date for an application, a contract for a library** | **Yes. cocogitto reads the commits** | **Chosen** *(reasoned)* |
 | SemVer for everything | Yes | No. An application has no consumer who reads the promise | Yes | Rejected on driver 2 *(reasoned)* |
@@ -61,7 +61,7 @@ Sources:
 
 ## Rules
 
-- Every commit on the default branch is a valid Conventional Commit, per ADR-0101. `(ref: Conventional Commits 1.0.0)`
+- Every commit on the default branch is a valid Conventional Commit, per ADR-0101. `(CI: lint-pr-title; ref: Conventional Commits 1.0.0)`
 - A repo that releases has one release version, CalVer `vYYYY.0M.MICRO`, with no version line for each part. `(ref: CalVer)`
 - A breaking marker heads the changelog and asks for review. Under CalVer it computes no version bump.
 - Anything published for an outside party to pin uses SemVer with its own tag. `(ref: SemVer)`

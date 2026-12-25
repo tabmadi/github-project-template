@@ -6,9 +6,9 @@
 
 ## Context
 
-A tool with no recorded comparison is an assumption, not a decision. A later reader cannot tell why it won, or when the reason stopped being true.
+A tool with no recorded comparison is an assumption, not a decision, per [ADR-0000](0000-foundations.md). A later reader cannot tell why it won, or when the reason stopped being true.
 
-The depth of the record still needs a rule. At ADR depth for every tool, every small library demands a page, and nobody reads the set. With no rule, depth follows how interesting the choice felt. That has no relation to what the choice costs to undo.
+The depth of the record also needs a rule. At ADR depth for every tool, every small library demands a page, and nobody reads the set. With no rule, depth follows how interesting the choice felt. That has no relation to what the choice costs to undo.
 
 This ADR sets the tiers, the depth that each tier owes, the one register, and the grade of a comparison cell. It decides no tool.
 
@@ -17,7 +17,7 @@ This ADR sets the tiers, the depth that each tier owes, the one register, and th
 1. **Depth follows exit cost, not interest.** The effort to write a comparison is proportional to the effort to act on it later.
 2. **A machine can check the record.** A parse can tell whether a tool has a register row, and whether the owning ADR holds a comparison table.
 3. **A comparison is evidence that an evaluation happened.** A later reader argues the decision again with the losing options and what each one was judged on.
-4. **One home per fact.** A tool's tier, licence, and governing body are one fact each, and they belong in one register.
+4. **One home per fact.** A tool's tier, licence, and governing body are one fact each, and they belong in one register, per [ADR-0001](0001-documentation-conventions.md).
 
 ## Considered options
 
@@ -67,7 +67,7 @@ A comparison cell that produces a verdict states where its claim comes from:
 | --- | --- | --- |
 | *(measured)* | a number or a result that this repo produced | states its conditions and how to derive it again |
 | *(documented)* | read from the option's own documentation, licence, or governing body | carries a citation, because it can become false without notice |
-| *(reasoned)* | follows from a fact that the ADR set already establishes | carries nothing, because there is nothing external to check |
+| *(reasoned)* | follows from a fact that the ADR set establishes | carries nothing, because there is nothing external to check |
 
 **Only the decisive cell is graded,** the one that the verdict rests on. A grade on every cell hides which cell decided the row.
 
