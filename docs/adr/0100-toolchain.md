@@ -96,7 +96,7 @@ A repo uses the layers of Nix that its kind needs:
 
 ## Consequences
 
-- Every engineer installs Nix with flakes. The template is built and tested on one Linux x86-64 laptop. Another OS or CPU may need small changes, and the team that adopts the template makes them. Zed is the editor with a committed config.
+- Every engineer installs Nix with flakes. This repo is built and tested on one Linux x86-64 laptop. Another OS or CPU may need small changes, and the team that owns the repo makes them. Zed is the editor with a committed config.
 - The first `nix develop` downloads every tool. Each later run reuses the store.
 - CI downloads every tool on each run unless the workflow has a binary cache.
 - A change to a shared hook or check reaches the repo only when the tabkit input moves to a new tag.
