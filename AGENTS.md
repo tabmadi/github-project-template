@@ -1,6 +1,6 @@
 # Agent guide
 
-This guide is for any coding agent that works in this repo. `AGENTS.md` is the one standard, and the repo has no per-tool files such as `CLAUDE.md`.
+This guide is for any coding agent that works in this repo. Use `AGENTS.md` as the shared instructions file.
 
 **Humans are the first developers. The ADRs, `docs/`, and `README.md` rank above this file.** This file holds only operational hints.
 
