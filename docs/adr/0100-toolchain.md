@@ -71,7 +71,7 @@ Sources:
 | Option | Current tools | Fixes without a release upgrade | Verdict |
 | --- | --- | --- | --- |
 | The stable release, such as `nixos-26.05` | The versions of the release, older for its six months *(reasoned)* | Security fixes only | Rejected for dev tools. A machine of NixOS follows a stable release |
-| **`nixpkgs-unstable`** | **Yes** *(reasoned)* | **Every fix, through the lock** | **Chosen. The lock keeps it pinned, and the gate decides each update** |
+| **`nixpkgs-unstable`** | **Yes** *(reasoned)* | **Every fix, through the lock** | **Chosen. The lock keeps it pinned, and the [quality gate](https://glossary.istqb.org/en_US/term/quality-gate) decides each update** |
 
 ## Decision
 
@@ -109,7 +109,7 @@ A repo uses the layers of Nix that its kind needs:
 
 - The flake builds for `x86_64-linux` only. No file works around another OS or CPU.
 - Every tool comes from the dev shell of `flake.nix`, never from a second version manager.
-- `flake.lock` is committed. Renovate updates it, and the CI gate decides.
+- `flake.lock` is committed. Renovate updates it, and the quality gate decides.
 - Every check is a derivation under `checks` in `flake.nix`. `(CI: ci)`
 - `just ci` builds the checks in parallel with `--max-jobs auto`.
 - The shared Nix code comes from the tabkit module at a tag, never from a copy.

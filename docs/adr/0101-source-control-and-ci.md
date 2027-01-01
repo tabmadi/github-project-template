@@ -62,7 +62,9 @@ Sources:
 
 - [gitleaks](https://github.com/gitleaks/gitleaks), [trufflehog](https://github.com/trufflesecurity/trufflehog), [detect-secrets](https://github.com/Yelp/detect-secrets).
 
-### The CI gate
+### The quality gate
+
+The CI check that every change must pass is a [quality gate](https://glossary.istqb.org/en_US/term/quality-gate).
 
 | Option | Gate for a contributor without the hooks | Verdict |
 | --- | --- | --- |

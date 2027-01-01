@@ -2,7 +2,7 @@
 
 - **Status:** Accepted
 - **Related:** [ADR-0101](0101-source-control-and-ci.md)
-- **Decides:** Renovate proposes every update to `flake.lock`, the language lock files, and the GitHub Actions, and the CI gate decides.
+- **Decides:** Renovate proposes every update to `flake.lock`, the language lock files, and the GitHub Actions, and the quality gate decides.
 
 ## Context
 
@@ -36,7 +36,7 @@ Sources:
 
 A scheduled `renovate` workflow runs Renovate in the dev shell, with the `RENOVATE_TOKEN` secret. After each update, `just deps-sync` writes the files that follow the dependencies, so the pull request can pass the gate.
 
-Renovate opens each pull request, the CI gate decides, and Renovate merges nothing.
+Renovate opens each pull request, the [quality gate](https://glossary.istqb.org/en_US/term/quality-gate) decides, and Renovate merges nothing.
 
 **The source repo is a pinned input too.** The input `template` of `flake.nix` is the repo that this repo was copied from, and `flake.lock` pins its commit. It is not a flake, so it adds no outputs. The weekly lock file maintenance proposes a newer commit like any other input. The `template-drift` check of tabkit then lists each shared file that differs from that commit, and the gate stays red until `just template-sync` copies them. The source repo lists its shared files in its own `template/shared.txt`, and this repo reads that list from the pinned commit. A shared file that this repo changed on purpose is listed in `.config/template-keep.txt` with its reason, and the check skips it.
 
