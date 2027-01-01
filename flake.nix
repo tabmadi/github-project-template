@@ -10,7 +10,7 @@
     };
     # A new version is a new tag here.
     tabkit = {
-      url = "github:tabmadi/tabkit/v0.68.5";
+      url = "github:tabmadi/tabkit/v0.68.6";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.flake-parts.follows = "flake-parts";
       # Only the own checks of tabkit read this input, so it adds no second nixpkgs here.
