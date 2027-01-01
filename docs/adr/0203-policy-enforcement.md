@@ -42,7 +42,7 @@ The ADR that owns each mechanism decides what that mechanism does. A platform AD
 
 ### The security standing shows what holds
 
-**The repo states its security standing in `docs/reference/security-standing.md`.** It has a fixed row for each area: the 17 chapters of OWASP ASVS 5.0, then the areas outside it. Each row states whether the area applies, the target that an ADR claims, the status, the evidence, and the date of the last check. A gap shows in that one table.
+**The repo states its security standing in `docs/reference/security-standing.md`.** It has a fixed row for each area: the 17 chapters of OWASP ASVS 5.0, then the areas outside it. Each row states whether the area applies, the target that an ADR claims, the status, and the evidence. A gap shows in that one table.
 
 **The repo claims no security bar unless an ADR claims one.** The Target of a row cites that ADR. With no claim, the Target says `not claimed`, so the lack of a bar reads as a decision and not as an omission.
 
@@ -64,7 +64,7 @@ The ADR that owns each mechanism decides what that mechanism does. A platform AD
 
 - **Review enforces the choice of layer.** A rule can sit at the wrong layer, and nothing rejects it. The annotation makes the mistake visible in a diff.
 - **A check in the gate fails open.** A check that did not run counts as passed. The class of rules that the gate holds is the class where that is acceptable.
-- **The table is only as true as its last check.** A row that nobody examined says `never`, and review keeps the Checked column true.
+- **The table is only as true as its last check.** A row that nobody examined says `not checked`, and review keeps the Status true.
 
 ## Rules
 
