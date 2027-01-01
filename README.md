@@ -1,6 +1,6 @@
 # GitHub Project Template
 
-A language-agnostic base for a new GitHub repository. It holds the community health files, the issue and pull request templates, a pinned toolchain, git hooks, a CI gate, and the documentation convention. Every other template in the [blueprints](https://github.com/tabmadi/blueprints) set starts from it.
+A language-agnostic base for a new GitHub repository. It holds the community health files, the issue and pull request templates, a pinned toolchain, git hooks, a quality gate, and the documentation convention. Every other template in the [blueprints](https://github.com/tabmadi/blueprints) set starts from it.
 
 It holds no application code. A repo made from it adds the language tools and fills in the task contract.
 
@@ -63,7 +63,7 @@ Open the folder in Zed, and run `direnv allow` once. Zed suggests its Nix extens
 │   └── tabkit.toml         Prose rules, and the paths they skip
 ├── .github/
 │   ├── ISSUE_TEMPLATE/     Bug, feature, documentation, and maintenance forms
-│   ├── workflows/check.yml The CI gate: just ci
+│   ├── workflows/check.yml The quality gate: just ci
 │   ├── CODE_OF_CONDUCT.md
 │   ├── PULL_REQUEST_TEMPLATE.md
 │   ├── SECURITY.md

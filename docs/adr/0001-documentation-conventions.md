@@ -83,9 +83,9 @@ Every repo uses these terms with one meaning. A repo names only the environments
 | --- | --- | --- |
 | environment | A set of running systems with its own secrets and its own data | |
 | `local` | The environment on the machine of one engineer. Each engineer has one, and recreates it freely | development environment |
-| inner loop | The tier of `local` for daily work. The code under change runs natively, and [fakes](https://martinfowler.com/bliki/TestDouble.html) can replace what does not change | |
+| inner loop | The tier of `local` for daily work. The code under change runs natively, and [fakes](https://martinfowler.com/bliki/TestDouble.html) can replace what does not change | [inner loop](https://learn.microsoft.com/en-us/azure/azure-arc/kubernetes/conceptual-inner-loop-gitops) |
 | full tier | The tier of `local` that runs the configuration of the deployed environments, with only the local values | production-like ephemeral environment. Fowler's [clone of the production environment](https://martinfowler.com/articles/continuousIntegration.html), and an ISTQB [test environment](https://glossary.istqb.org/en_US/term/test-environment) |
-| CI | The checks after a push. They include the same `just ci` that runs on the machine of the engineer | outer loop |
+| CI | The checks after a push. They include the same `just ci` that runs on the machine of the engineer | [outer loop](https://learn.microsoft.com/en-us/azure/azure-arc/kubernetes/conceptual-inner-loop-gitops) |
 | `dev` | The first deployed environment, which the team shares | development, integration |
 | `staging` | The deployed environment that rehearses each release of `prod` | pre-production |
 | `prod` | The environment that real users reach | production |

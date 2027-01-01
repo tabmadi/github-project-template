@@ -1,4 +1,4 @@
-# The CI gate. It runs `just ci` inside the dev shell, the same command as the pre-push hook.
+# The quality gate. It runs `just ci` inside the dev shell, the same command as the pre-push hook.
 # The repository variables NIX_CACHE_URL and NIX_CACHE_PUBLIC_KEY turn on a binary cache, per ADR-0101.
 # Without them, each line of the cache is empty and the gate runs with no cache.
 

@@ -16,7 +16,7 @@ The tier is the exit cost: **1** is months, and it can touch user data. **2** is
 | --- | --- | --- | --- | --- | --- |
 | tabkit | the shared dev shell, hooks, checks, and custom rules | [0104](../adr/0104-formatters-and-linters.md) | Apache-2.0 | one maintainer | Review only, a script for each rule, Semgrep, ast-grep |
 | `just` | the task runner | [0103](../adr/0103-tasks.md) | CC0-1.0 | one maintainer | Make, Task, npm scripts, Flake apps, mise tasks, Earthly |
-| GitHub Actions | the CI gate | [0101](../adr/0101-source-control-and-ci.md) | proprietary service | GitHub | the pre-push hook only, a CI system outside the forge |
+| GitHub Actions | the quality gate | [0101](../adr/0101-source-control-and-ci.md) | proprietary service | GitHub | the pre-push hook only, a CI system outside the forge |
 | Renovate | dependency updates | [0102](../adr/0102-dependency-updates.md) | AGPL-3.0 | Mend | by hand, Dependabot |
 
 ## Tier 3: library

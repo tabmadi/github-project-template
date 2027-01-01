@@ -26,7 +26,7 @@ This register gives each ADR number from `0000` to `0999` one topic, per [ADR-00
 | Number | Slug | Topic |
 | --- | --- | --- |
 | 0100 | toolchain | The environment that pins every tool |
-| 0101 | source-control-and-ci | The git hooks, commit checks, secret scan, issues, labels, and CI gate |
+| 0101 | source-control-and-ci | The git hooks, commit checks, secret scan, issues, labels, and quality gate |
 | 0102 | dependency-updates | How the locks and pins are updated |
 | 0103 | tasks | The task runner and the recipe contract |
 | 0104 | formatters-and-linters | The formatter and the linter of each file type |

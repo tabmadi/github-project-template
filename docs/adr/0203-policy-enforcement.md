@@ -6,7 +6,7 @@
 
 ## Context
 
-A repo has several layers that can enforce a rule: the editor, the git hooks and the CI gate of [ADR-0101](0101-source-control-and-ci.md), the permissions of a tool or an agent, a runtime check, and review. Each ADR decides how to check its own rules. None decides which layer may hold which class of rule.
+A repo has several layers that can enforce a rule: the editor, the git hooks and the quality gate of [ADR-0101](0101-source-control-and-ci.md), the permissions of a tool or an agent, a runtime check, and review. Each ADR decides how to check its own rules. None decides which layer may hold which class of rule.
 
 That gap has two failure modes. A rule lands in a layer that its party can skip, so it is advice, not enforcement. Or a rule lands in two layers, and the second copy drifts from the first until nobody trusts either.
 
@@ -22,7 +22,7 @@ That gap has two failure modes. A rule lands in a layer that its party can skip,
 | Option | 1 Early | 2 Cannot be skipped | 3 One layer | Verdict |
 | --- | --- | --- | --- | --- |
 | **The earliest layer that the constrained party cannot bypass, one layer for each class** | **Yes, up to the layer that cannot be skipped** | **Yes** | **Yes** | **Chosen. Where early and unskippable conflict, unskippable wins** *(reasoned)* |
-| Every rule in the CI gate | Yes | No for a rule about a runtime or an outward action, which happens outside the repo | Yes | Rejected on driver 2 *(reasoned)* |
+| Every rule in the quality gate | Yes | No for a rule about a runtime or an outward action, which happens outside the repo | Yes | Rejected on driver 2 *(reasoned)* |
 | Every rule in one policy engine | No | Yes | Yes | Rejected on drivers 1 and 4. Its outage also blocks every change, including the fix *(reasoned)* |
 | Every rule in review | No | Yes | Yes | Rejected on driver 1. Review tires, and a tired reviewer misses a rule *(reasoned)* |
 
