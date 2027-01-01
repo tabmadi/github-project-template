@@ -87,7 +87,3 @@ To ask about security or to report a vulnerability, contact:
 We thank these people, who disclosed security vulnerabilities responsibly:
 
 - *This list grows when contributors report security issues*
-
----
-
-This security policy changes when needed. Last updated: 2026-05-16.
